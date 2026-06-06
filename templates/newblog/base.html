@@ -1,0 +1,484 @@
+{% load static %}
+
+<!doctype html>
+<html class="no-js" lang="fa">
+
+
+<!-- Mirrored from fixdevelopdemo.ir/theme/blogar/rtl/theme/home-tech-blog.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 27 Apr 2024 19:05:26 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>{{ site_settings.site_name }}|| {% block title %}
+
+    {% endblock %}</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="{{ site_settings.logo_dark_footer.url }}">
+
+    <!-- CSS
+    ============================================ -->
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'star-ratings/css/star-ratings.css' %}">
+
+    <link rel="stylesheet" href="{% static 'newblog/assets/css/vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'newblog/assets/css/vendor/font-awesome.css' %}">
+    <link rel="stylesheet" href="{% static 'newblog/assets/css/vendor/slick.css' %}">
+    <link rel="stylesheet" href="{% static 'newblog/assets/css/vendor/slick-theme.css' %}">
+    <link rel="stylesheet" href="{% static 'newblog/assets/css/vendor/base.css' %}">
+    <link rel="stylesheet" href="{% static 'newblog/assets/css/plugins/plugins.css' %}">
+    <link rel="stylesheet" href="{% static 'newblog/assets/css/style.css' %}">
+    
+    <style>
+        .axil-search{
+    display: flex;
+    align-items: center;
+}
+
+.axil-search input{
+    flex: 1;
+}
+
+.axil-search button{
+    margin-right: 8px;
+}
+
+  .axil-search{
+    display:flex;
+}
+
+.axil-search input{
+    flex:1;
+}
+
+.search-button{
+    margin-right:auto;
+}
+
+    </style>
+</head>
+
+<body dir="rtl">
+<div id="preloader">
+		<span class="loader"></span>
+	</div>
+
+    <div class="main-wrapper">
+        
+        <!-- ~~~~ -->
+        <div class="mouse-cursor cursor-outer"></div>
+        <div class="mouse-cursor cursor-inner"></div>
+        <div id="my_switcher" class="my_switcher">
+            <ul>
+                <li>
+                    <a href="javascript: void(0);" data-theme="light" class="setColor light">
+                        <span title="Light Mode">روشن</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript: void(0);" data-theme="dark" class="setColor dark">
+                        <span title="Dark Mode">تیره</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!--~~~~~~~~  -->
+
+
+        <!-- Start Header -->
+        <header class="header axil-header header-style-3 header-light header-sticky ">
+            <div class="header-top">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 col-md-8 col-sm-12">
+                            <div class="header-top-bar d-flex flex-wrap align-items-center justify-content-center justify-content-md-start">
+                                <ul class="header-top-date liststyle d-flex flrx-wrap align-items-center me--20">
+                                <!-- <li><a href="#">هجدهم شهریور، 1400</a></li> -->
+                            </ul>
+                            <ul class="header-top-nav liststyle d-flex flrx-wrap align-items-center">
+                                <li><a href="{% url 'blog:contact' %}">تبلیغات سایت</a></li>
+                                
+                                <li><a href="{% url 'blog:contact' %}">تماس با ما</a></li>
+                            </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-4 col-sm-12">
+                            <ul class="social-share-transparent md-size justify-content-center justify-content-md-end">
+
+                                    {% if site_settings.email %}
+                                    <li>
+                                        <a href="mailto:{{ site_settings.email }}">
+                                            <i class="fas fa-envelope"></i>
+                                        </a>
+                                    </li>
+                                    {% endif %}
+
+                                    {% if site_settings.instagram %}
+                                    <li>
+                                        <a href="{{ site_settings.instagram }}" target="_blank" rel="noopener">
+                                            <i class="fab fa-instagram"></i>
+                                        </a>
+                                    </li>
+                                    {% endif %}
+
+                                    {% if site_settings.twitter %}
+                                    <li>
+                                        <a href="{{ site_settings.twitter }}" target="_blank" rel="noopener">
+                                            <i class="fab fa-twitter"></i>
+                                        </a>
+                                    </li>
+                                    {% endif %}
+
+                                    {% if site_settings.linkedin %}
+                                    <li>
+                                        <a href="{{ site_settings.linkedin }}" target="_blank" rel="noopener">
+                                            <i class="fab fa-linkedin-in"></i>
+                                        </a>
+                                    </li>
+                                    {% endif %}
+
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- header  2-->
+
+            <div class="header-middle">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="logo text-end">
+                                <a href="{% url 'blog:home' %}">
+                                    <img class="dark-logo" src="{{ site_settings.logo_light_header.url }}" alt="Logo Images">
+                                    <img class="light-logo" src="{{ site_settings.logo_dark_header.url }}" alt="Logo Images">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-9 col-md-8 col-sm-6">
+                            <div class="banner-add text-start">
+                                <a href="{{ site_settings.banner_1_link}} " target="_blank">
+                                    <img src="{{ site_settings.banner_1.url}}" alt="Add images">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-bottom">
+                <div class="container">
+                    <div class="row justify-content-center justify-content-xl-between align-items-center">
+                        <div class="col-xl-7 d-none d-xl-block">
+                            <div class="mainmenu-wrapper">
+                                <nav class="mainmenu-nav">
+                                <!-- Start Mainmanu Nav -->
+                                <ul class="mainmenu">
+                                    <li><a href="{% url 'blog:home' %}">خانه</a></li>
+                                    <li class="menu-item-has-children"><a href="#">دسته بندی ها</a>
+                                        <ul class="axil-submenu">
+                                            
+                                            {% for cat in nav_categories %}
+                                            <li>
+                                                <a class="hover-flip-item-wrapper" href="{% url 'blog:category' cat.slug %}">
+                                                    <span class="hover-flip-item">
+                        <span data-text="{{cat.title}}">{{cat.title}}</span>
+                                                    </span>
+                                                </a>
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </li>
+                                    
+                                    <li><a href="{% url 'blog:contact' %}">درباره ما </a></li>
+                                </ul>
+                                <!-- End Mainmanu Nav -->
+                            </nav>
+                            </div>
+                        </div>
+                        <div class="col-xl-5">
+                          <div class="header-search d-flex flex-wrap align-items-center justify-content-center justify-content-md-end">
+                            <form action="{% url 'blog:search' %}" class="header-search-form d-sm-block d-none ">
+                                <div class="axil-search form-group">
+                                  
+                                        
+                                        <input  type="text" name="q" class="form-control" placeholder="جستجو...">
+                                        <button type="submit" class="search-button"><i class="fal fa-search"></i></button>
+                                        
+                                        
+                                    </div>
+                                    
+                                    <!-- <button style="padding: 4px;" type="submit" class="search-button btn btn-success">جستو جو</button> -->
+                            </form>
+                            <div class="mobile-search-wrapper d-sm-none d-block">
+                                <button class="search-button-toggle"><i class="fal fa-search"></i></button>
+                                <form class="header-search-form">
+                                    <div class="axil-search form-group">
+                                        <form action="{% url 'blog:search' %}">
+                                        
+                                        <input  type="text" name="q" class="form-control" placeholder="جستجو...">
+                                        <button type="submit" class="search-button"><i class="fal fa-search"></i></button>
+                                        
+                                    </form>
+                                    </div>
+                                </form>
+                            </div>
+                            <ul class="metabar-block">
+
+    {% if user.is_authenticated %}
+
+        <!-- آیکون ذخیره‌ها -->
+        <li class="icon">
+            <a href="{% url 'admin:index' %}">
+                <i class="fas fa-wrench"></i>
+            </a>
+        </li>
+
+       
+        <!-- <li class="icon">
+            <a href="#">
+                <i class="fas fa-bell"></i>
+            </a>
+        </li> -->
+
+        <!-- عکس پروفایل کاربر -->
+        <li>
+            <a href="{% url 'admin:index' %}account/user/" target="_blank">
+                {% if user.profile_image %}
+                    <img src="{{ user.profile_image.url }}" alt="Profile" class="profile-img">
+                {% else %}
+                    <img src="{% static 'newblog/assets/images/others/author.png' %}" alt="Default Profile" class="profile-img">
+                {% endif %}
+            </a>
+        </li>
+
+        <!-- دکمه خروج -->
+        <li class="icon">
+            <a href="{% url 'logout' %}?next={{ request.path }}">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </li>
+
+    {% else %}
+
+        <!-- اگر لاگین نبود -->
+        <li class="icon">
+            <a href="{% url 'login' %}">
+                <i class="fas fa-sign-in-alt"></i>  <!-- آیکون ورود -->
+            </a>
+        </li>
+
+        <li class="icon">
+            <a href="{% url 'register' %}">
+                <i class="fas fa-user-plus"></i> <!-- آیکون ثبت نام -->
+            </a>
+        </li>
+
+    {% endif %}
+
+</ul>
+
+                            <!-- Start Hamburger Menu  -->
+                            <div class="hamburger-menu d-block d-xl-none">
+                                <div class="hamburger-inner">
+                                    <div class="icon"><i class="fal fa-bars"></i></div>
+                                </div>
+                            </div>
+                            <!-- End Hamburger Menu  -->
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Start Header -->
+
+        <!-- Start Mobile Menu Area  -->
+        <div class="popup-mobilemenu-area">
+            <div class="inner">
+                <div class="mobile-menu-top">
+                    <div class="logo">
+                        <a href="index.html">
+                            <img class="dark-logo" src="{% static 'newblog/assets/images/logo/logo-black.png'%}" alt="Logo Images">
+                            <img class="light-logo" src="{% static 'newblog/assets/images/logo/logo-white2.png'%}" alt="Logo Images">
+                        </a>
+                    </div>
+                    <div class="mobile-close">
+                        <div class="icon">
+                            <i class="fal fa-times"></i>
+                        </div>
+                    </div>
+                </div>
+                <ul class="mainmenu">
+                    <li class="menu-item-has-children"><a href="#">خانه</a>
+                        <ul class="axil-submenu">
+                            <li><a href="index.html">خانه نسخه 1</a></li>
+                            <li><a href="home-creative-blog.html">خانه نسخه 2</a></li>
+                            <li><a href="home-seo-blog.html">خانه نسخه 3</a></li>
+                            <li><a href="home-tech-blog.html">خانه نسخه 4</a></li>
+                            <li><a href="home-lifestyle-blog.html">خانه نسخه 5</a></li>
+                        </ul>
+                    </li>
+                    <li class="menu-item-has-children"><a href="#">دسته بندی ها</a>
+                        <ul class="axil-submenu">
+                            <li><a href="post-details.html">فرهنگ و هنر</a></li>
+                            <li><a href="post-details.html">فناوری اطلاعات</a></li>
+                            <li><a href="post-details.html">ورزشی</a></li>
+                            <li><a href="post-details.html">نرم افزارهای کاربردی</a></li>
+                        </ul>
+                    </li>
+                    
+            </div>
+        </div>
+        <!-- End Mobile Menu Area  -->
+            {% if messages %}
+            <div class="container mt-3">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+         {% block main %}
+
+    {% endblock %}
+       
+       
+
+
+        <!-- Start Footer Area  -->
+        <div class="axil-footer-area axil-footer-style-1 bg-color-white">
+            <!-- Start Footer Top Area  -->
+            <div class="footer-top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <!-- Start Post List  -->
+                            <div class="inner d-flex align-items-center flex-wrap">
+                                <h5 class="follow-title mb--0 mr--20">ما را دنبال کنید</h5>
+                                <ul class="social-share-transparent md-size justify-content-center justify-content-md-end">
+
+                                    {% if site_settings.email %}
+                                    <li>
+                                        <a href="mailto:{{ site_settings.email }}">
+                                            <i class="fas fa-envelope"></i>
+                                        </a>
+                                    </li>
+                                    {% endif %}
+
+                                    {% if site_settings.instagram %}
+                                    <li>
+                                        <a href="{{ site_settings.instagram }}" target="_blank" rel="noopener">
+                                            <i class="fab fa-instagram"></i>
+                                        </a>
+                                    </li>
+                                    {% endif %}
+
+                                    {% if site_settings.twitter %}
+                                    <li>
+                                        <a href="{{ site_settings.twitter }}" target="_blank" rel="noopener">
+                                            <i class="fab fa-twitter"></i>
+                                        </a>
+                                    </li>
+                                    {% endif %}
+
+                                    {% if site_settings.linkedin %}
+                                    <li>
+                                        <a href="{{ site_settings.linkedin }}" target="_blank" rel="noopener">
+                                            <i class="fab fa-linkedin-in"></i>
+                                        </a>
+                                    </li>
+                                    {% endif %}
+
+                                </ul>
+
+                            </div>
+                            <!-- End Post List  -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Footer Top Area  -->
+
+            <!-- Start Copyright Area  -->
+            <div class="copyright-area">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-9 col-md-12">
+                            <div class="copyright-left">
+                                <div class="logo">
+                                    <a href="{% url 'blog:home' %}">
+                                        <img class="dark-logo" src="{{ site_settings.logo_light_footer.url }}" alt="Logo Images">
+                                        <img class="light-logo" src="{{ site_settings.logo_dark_footer.url }}" alt="Logo Images">
+                                    </a>
+                                </div>
+                                <ul class="mainmenu justify-content-start">
+                                    
+                                    <li>
+                                        <a class="hover-flip-item-wrapper" href="{% url 'blog:contact' %}"">
+                                            <span class="hover-flip-item">
+                                        <span data-text="شرایط و قوانین">شرایط و قوانین</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="hover-flip-item-wrapper" href="{% url 'blog:contact' %}"">
+                                            <span class="hover-flip-item">
+                                        <span data-text="درباره ما">درباره ما</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="hover-flip-item-wrapper" href="{% url 'blog:contact' %}"">
+                                            <span class="hover-flip-item">
+                                        <span data-text="تبلیغات با ما">تبلیغات با ما</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                   
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-12">
+                            <div class="copyright-right text-end text-lg-start mt_md--20 mt_sm--20">
+                                <p class="b3">{{ site_settings.footer_text|safe }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Copyright Area  -->
+        </div>
+        <!-- End Footer Area  -->
+
+        <!-- Start Back To Top  -->
+        <a id="backto-top"></a>
+        <!-- End Back To Top  -->
+
+    </div>
+
+    <!-- JS
+============================================ -->
+    <!-- Modernizer JS -->
+    <script src="{% static 'newblog/assets/js/vendor/modernizr.min.js' %}"></script>
+    <!-- jQuery JS -->
+    <script src="{% static 'newblog/assets/js/vendor/jquery.js' %}"></script>
+    <!-- Bootstrap JS -->
+    <script src="{% static 'newblog/assets/js/vendor/bootstrap.min.js' %}"></script>
+    <script src="{% static 'newblog/assets/js/vendor/slick.min.js' %}"></script>
+    <script src="{% static 'newblog/assets/js/vendor/tweenmax.min.js' %}"></script>
+    <script src="{% static 'newblog/assets/js/vendor/js.cookie.js' %}"></script>
+    <script src="{% static 'newblog/assets/js/vendor/jquery.style.switcher.js' %}"></script>
+
+
+    <!-- Main JS -->
+    <script src="{% static 'newblog/assets/js/main.js' %}"></script>
+
+</body>
+
+
+<!-- Mirrored from fixdevelopdemo.ir/theme/blogar/rtl/theme/home-tech-blog.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 27 Apr 2024 19:05:49 GMT -->
+</html>

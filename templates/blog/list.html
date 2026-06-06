@@ -1,0 +1,91 @@
+{% extends 'blog/base.html' %}
+
+{% load static %}
+{% load ratings %}
+{% load base_tags %}
+
+{% load humanize %}
+
+{% block main %}
+<!-- Page Header-->
+<header class="masthead" style="background-image: url('{% static 'blog/assets/img/home-bg.jpg' %}')">
+    <div class="container position-relative px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                <div class="site-heading">
+                    <h1>nab</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content-->
+<div class="container px-lg-5 d-flex justify-content-between align-content-be">
+    <div class="row gx-4 gx-lg-5 justify-content-between">
+        
+        {% block header %}{% endblock %}
+        <aside>
+            {% popular_articles %}
+            <br><br><br><br><br><br>
+            {% hot_articles %}
+        </aside>
+
+            {% if object_list %}
+                {% for article in object_list %}
+            
+                <div dir="rtl" class="col-12 col-md-12 col-lg-6 col-xl-6 p-4 text-center">
+                    <div class="card rounded-3" style="width: 30rem; height: 30rem;">
+                            <div class="card-body">
+                                <a href="{% url 'blog:detail' article.slug %}">
+                                    <h2 class="card-title">{{article.title}}
+                                        {% if article.is_special %}
+                                            <span class="badge bg-danger rounded-3">ویژه</span>
+                                        {% endif %}
+                                    </h2>
+                                    <hr>
+                                    <div class="mb-5"><h5 class="card-text">{{article.description|striptags|truncatewords:30}}</h5></div>
+                                </a>
+                                <div class="row d-flex justify-content-between align-content-center mt-4">
+                                    <small class="col-4">{{article.published}}</small>
+                                    <span class="col-4"> نوشته شده: <a href="{% url 'blog:author' article.author %}">{{article.author.get_full_name}}</a> </span>
+                                    <span class="col-4">
+                                        {% for cat in article.category.active %}
+                                            <a href="{% url 'blog:category' cat.slug %}">#{{cat.title}}</a>
+                                        {% endfor %} 
+                                    </span>
+                                </div>
+                                <div class="row py-4">
+                                    <span class="col-4">
+                                        بازدید ها: {{ article.hits.count }}
+                                    </span>
+                                    <span class="col-4">
+                                        {% ratings article %}
+                                    </span>
+                                </div>
+                                <br>
+            
+                            </div>
+        
+                    </div>
+                </div>
+            
+            {% endfor %}
+            {% else %}
+                <span class="alert alert-danger text-center">مقاله ای با این دسته بندی وجود ندارد</span>
+            {% endif %}
+        <!-- pager -->
+        {% if is_paginated %}
+        <div class="container row justify-content-center">
+            {% if page_obj.has_previous %}
+                <a href="{% block previous_page_url %}{% endblock %}" type="button" style="width: 30rem;" class="rounded-3 col-5 p-4 text-center btn btn-primary mb-4 mx-2">پست های جدید ...</a>
+            {% endif %}
+    
+            {% if page_obj.has_next %}
+                <a href="{% block next_page_url %}{% endblock %}" type="button" style="width: 30rem;" class="rounded-3 col-5 p-4 text-center btn btn-primary mb-4">پست های قدیمی ...</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

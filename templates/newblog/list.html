@@ -1,0 +1,332 @@
+{% extends 'newblog/base.html' %}
+{% load static %}
+{% load ratings %}
+{% load humanize %}
+{% load base_tags %}
+
+ {% block title %}
+خانه
+    {% endblock %}
+
+     {% block main %}
+
+
+<h1 class="d-none">خانه نسخه 4</h1>
+        <div class="axil-tech-post-banner pt--30 bg-color-grey">
+            <div class="container">
+                {% if best %}
+                    <div class="row">
+                        <div class="col-xl-6 col-md-12 col-12">
+                            <!-- Start Post Grid  -->
+                            <div class="content-block post-grid post-grid-transparent">
+                                <div class="post-thumbnail">
+                                    <a href="{% url 'blog:detail' best.slug %}">
+                                        <img src="{{best.thumbnail.url}}" alt="Post Images">
+                                    </a>
+                                </div>
+                                <div class="post-grid-content">
+                                    <div class="post-content">
+                                        <div class="post-cat">
+                                            <div class="post-cat-list">
+                                                {% for cat in best.category.all %}
+                                            <a class="hover-flip-item-wrapper" href="{% url 'blog:category' cat.slug %}">
+                                                <span class="hover-flip-item">
+                                                    <span data-text="{{ cat.title }}">{{ cat.title }}</span>
+                                                </span>
+                                            </a>
+                                            {% endfor %}
+                                            </div>
+                                        </div>
+                                        <h3 class="title"><a href="{% url 'blog:detail' best.slug %}">{{best.title}}</a></h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Start Post Grid  -->
+                        </div>
+
+                        <div class="col-xl-3 col-md-6 mt_lg--30 mt_md--30 mt_sm--30 col-12">
+                            <!-- Start Single Post  -->
+                            <div class="content-block image-rounded">
+                                <div class="post-thumbnail">
+                                    <a href="{% url 'blog:detail' best1.slug %}">
+                                        <img src="{{best1.thumbnail.url}}" alt="Post Images">
+                                    </a>
+                                </div>
+                                <div class="post-content pt--20">
+                                    <div class="post-cat">
+                                        <div class="post-cat-list">
+                                            {% for cat in best1.category.all %}
+                                            <a class="hover-flip-item-wrapper" href="{% url 'blog:category' cat.slug %}">
+                                                <span class="hover-flip-item">
+                                                    <span data-text="{{ cat.title }}">{{ cat.title }}</span>
+                                                </span>
+                                            </a>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <h5 class="title"><a href="{% url 'blog:detail' best1.slug%}">{{best1.title}}</a></h5>
+                                </div>
+                            </div>
+                            <!-- End Single Post  -->
+                            
+                            <!-- Start Single Post  -->
+                            <div class="content-block image-rounded">
+                                <div class="post-thumbnail">
+                                    <a href="{% url 'blog:detail' best2.slug %}">
+                                        <img src="{{best2.thumbnail.url}}" alt="Post Images">
+                                    </a>
+                                </div>
+                                <div class="post-content pt--20">
+                                    <div class="post-cat">
+                                        <div class="post-cat-list">
+                                            {% for cat in best2.category.all %}
+                                            <a class="hover-flip-item-wrapper" href="{% url 'blog:category' cat.slug %}">
+                                                <span class="hover-flip-item">
+                                                    <span data-text="{{ cat.title }}">{{ cat.title }}</span>
+                                                </span>
+                                            </a>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <h5 class="title"><a href="{% url 'blog:detail' best2.slug%}">{{best2.title}}</a></h5>
+                                </div>
+                            </div>
+                            <!-- End Single Post  -->
+                            
+                        </div>
+
+                        <div class="col-xl-3 col-md-6 mt_lg--30 mt_md--30 mt_sm--30 col-12">
+                            <!-- Start Single Post  -->
+                            <div class="content-block image-rounded">
+                                <div class="post-thumbnail">
+                                    <a href="{% url 'blog:detail' best3.slug %}">
+                                        <img src="{{best3.thumbnail.url}}" alt="Post Images">
+                                    </a>
+                                </div>
+                                <div class="post-content pt--20">
+                                    <div class="post-cat">
+                                        <div class="post-cat-list">
+                                            {% for cat in best3.category.all %}
+                                            <a class="hover-flip-item-wrapper" href="{% url 'blog:category' cat.slug %}">
+                                                <span class="hover-flip-item">
+                                                    <span data-text="{{ cat.title }}">{{ cat.title }}</span>
+                                                </span>
+                                            </a>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <h5 class="title"><a href="{% url 'blog:detail' best3.slug %}">{{best3.title}}</a></h5>
+                                </div>
+                            </div>
+                            <!-- End Single Post  -->
+                             <!-- Start Single Post  -->
+                            <div class="content-block image-rounded">
+                                <div class="post-thumbnail">
+                                    <a href="{% url 'blog:detail' best4.slug %}">
+                                        <img src="{{best4.thumbnail.url}}" alt="Post Images">
+                                    </a>
+                                </div>
+                                <div class="post-content pt--20">
+                                    <div class="post-cat">
+
+
+                                        <div class="post-cat-list">
+                                            {% for cat in best4.category.all %}
+                                            <a class="hover-flip-item-wrapper" href="{% url 'blog:category' cat.slug %}">
+                                                <span class="hover-flip-item">
+                                                    <span data-text="{{ cat.title }}">{{ cat.title }}</span>
+                                                </span>
+                                            </a>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <h5 class="title"><a href="{% url 'blog:detail' best4.slug%}">{{best4.title}}</a></h5>
+                                </div>
+                            </div>
+                            <!-- End Single Post  -->
+                        </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Start Categories List  -->
+        <div class="axil-categories-list axil-section-gap bg-color-grey">
+            <div class="container">
+                <div class="row align-items-center mb--30">
+                    <div class="col-lg-6 col-md-8 col-sm-8 col-12">
+                        <div class="section-title text-end">
+                            <h3 class="title">دسته بندی ها</h3>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-4 col-sm-4 col-12">
+                        <div class="see-all-topics text-end text-sm-start mt_mobile--20">
+                            <a class="axil-link-button" href="#">مشاهده همه</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <!-- Start List Wrapper  -->
+                        <div class="list-categories categories-activation axil-slick-arrow arrow-between-side" dir="ltr">
+                            {% for cat in categories %}
+                            
+
+
+                            <!-- Start Single Category  -->
+                            <div class="single-cat">
+                                <div class="inner">
+                                    <a href="{% url 'blog:category' cat.slug %}">
+                                        <div class="thumbnail">
+                                            <img src="{{cat.image.url}}" alt="post categories images">
+                                        </div>
+                                        <div class="content">
+                                            <h5 class="title">{{cat.title}} </h5>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- End Single Category  -->
+
+                            {% endfor %}
+                                                        
+           
+          
+
+                        </div>
+                        <!-- Start List Wrapper  -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Start Categories List  -->
+
+
+
+     
+
+        <!-- Start Post List Wrapper  -->
+        <div class="axil-post-list-area post-listview-visible-color axil-section-gap bg-color-white">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-10 col-xl-10">
+                        <div class="axil-banner">
+                            <div class="thumbnail">
+                                <a href="{{ site_settings.banner_2_link}}" target="_blank">
+                                    <img class="w-100" src="{{ site_settings.banner_2.url }}" alt="Banner Images">
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Start Post List  -->
+
+                        {% if object_list %}
+                            {% for article in object_list %}
+                         <div class="content-block post-list-view is-active mt--30">
+                            <div class="post-thumbnail">
+                                <a href="{% url 'blog:detail' article.slug %}">
+                                    <img src="{{article.thumbnail.url}}" alt="Post Images">
+                                </a>
+                            </div>
+                            <div class="post-content">
+                                <div class="post-cat">
+                                    <div class="post-cat-list">
+                                        {% for cat in article.category.active %}
+                                        <a class="hover-flip-item-wrapper" href="{% url 'blog:category' cat.slug %}">
+                                            <span class="hover-flip-item">
+                                                <span data-text="{{cat.title}}">{{cat.title}}</span>
+                                            </span>
+                                            {% endfor %} 
+                                        </a>
+                                    </div>
+                                </div>
+                                <h4 class="title"><a href="{% url 'blog:detail' article.slug %}">{{article.title}}</a></h4>
+                                <div class="post-meta-wrapper">
+                                    <div class="post-meta">
+                                        <div class="content">
+                                            <h6 class="post-author-name">
+                                                <a class="hover-flip-item-wrapper" href="{% url 'blog:author' article.author.username  %}">
+                                                    <span class="hover-flip-item">
+                                                        <span data-text="{{article.author.get_full_name}}">{{article.author.get_full_name}}</span>
+                                                    </span>
+                                                </a>
+                                            </h6>
+                                            <ul class="post-meta-list">
+                                                <li>{{article.jpublish}}</li>
+                                                 
+                                                <!-- <li>3 دقیقه زمان برای مطالعه</li> -->
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <ul class="social-share-transparent justify-content-end">
+                                        {% if article.author.instagram %}
+                                                <li>
+                                                <a href="{{ article.author.instagram }}" target="_blank">
+                                                <i class="fab fa-instagram"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if article.author.twitter %}
+                                                <li>
+                                                <a href="{{ article.author.twitter }}" target="_blank">
+                                                <i class="fab fa-twitter"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if article.author.email %}
+                                                <li>
+                                                <a href="mailto:{{ article.author.email }}">
+                                                <i class="far fa-envelope"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if article.author.linkedin %}
+                                                <li>
+                                                <a href="{{ article.author.linkedin }}" target="_blank">
+                                                <i class="fab fa-linkedin-in"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Post List  -->
+
+                            {%endfor%}
+                            {%endif%}
+                       
+
+                    </div>
+                    
+				</div>
+                <!-- pager -->
+        <div class="axil-pagination d-flex justify-content-center gap-3 mt-4 mt--30" style="text-align: center;">
+    <ul class="pagination">
+        {% if page_obj.has_previous %}
+            <li>
+                <a href="?page={{ page_obj.previous_page_number }}" class="page-link">
+                    <i class="fas fa-angle-right"></i>
+                </a>
+            </li>
+        {% endif %}
+
+        <li class="active"><a>  {{ page_obj.number }}  </a></li>
+
+        {% if page_obj.has_next %}
+            <li class="px-4 ">
+                <a href="?page={{ page_obj.next_page_number }}" class="page-link">
+                    <i class="fas fa-angle-left"></i>
+                </a>
+            </li>
+        {% endif %}
+    </ul>
+        </div>
+
+			</div>
+		</div>
+		<!-- End Post List Wrapper  -->
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'newblog/base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}
+404
+{% endblock %}
+
+     {% block main %}
+
+<div class="error-area bg_image--4 bg-color-grey">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="inner text-right">
+                            <img src="{% static 'newblog/assets/images/others/404.png' %}" alt="Error Images">
+                            <h1 class="title">صفحه مورد نظر یافت نشد!</h1>
+                            <p>با عرض پوزش، اما صفحه مورد نظر شما یافت نشد.</p>
+                            <div class="back-totop-button cerchio d-inline-block" style="transform: matrix(1, 0, 0, 1, 0, 0);">
+                                <a class="axil-button button-rounded hover-flip-item-wrapper" href="{% url 'blog:home' %}">
+                                    <span class="hover-flip-item">
+                                        <span data-text="بازگشت به صفحه اصلی">بازگشت به صفحه اصلی</span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+{% endblock %}

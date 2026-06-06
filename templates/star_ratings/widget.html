@@ -1,0 +1,8 @@
+{% extends "star_ratings/widget_base.html" %}
+{% block rating_detail %}
+
+{% if not user.is_authenticated %}
+<div><small>برای رای دادن اول <a class="link-primary" href="{% url 'login' %}">ورود</a> کنید</small></div>
+{% endif %}
+
+{% endblock %}

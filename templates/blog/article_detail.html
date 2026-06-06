@@ -1,0 +1,66 @@
+{% extends 'blog/base.html' %}
+
+{% load comment_tags %}
+{% load ratings %}
+{% load base_tags %}
+
+{% load humanize %}
+
+{% block custom-header %}
+<link rel="stylesheet" href="./../../static/blog/css/orange.css">
+{% endblock %}
+
+{% block title %}| {{article.title}}{% endblock %}
+
+{% block main %}
+<!-- Page Header-->
+<header class="masthead" style="background-image: url('{{article.thumbnail.url}}');">
+    <div class="container position-relative px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                <div class="site-heading">
+                    <div>
+                        <h1>{{article.title}}</h1>
+                        <div>{% ratings object %}</div>
+                        <div> بازدید ها: {{ object.hits.count }} </div>
+                        {% if article.is_special %}
+                            <span class="badge bg-danger rounded-3">ویژه</span>
+                        {% endif %}
+                    </div>
+                    <small>{{object.published}}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Post Content-->
+<article class="mb-4">
+    <div class="container px-4 px-lg-5">
+        <aside>
+            {% popular_articles %}
+            <br><br><br><br><br><br>
+            {% hot_articles %}
+        </aside>        
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7 text-justify">
+                {% if object.is_special %}
+                {% if user.is_authenticated and user.is_special_user or user == object.author or is_superuser %}
+                {{article.description|safe}}
+                {% else %}
+                <h5 class="card-text">{{article.description|striptags|truncatewords:30}}</h5>
+                <p class="alert alert-danger">این مقاله ویژه است و برای دسترسی بهش باید خرید <a class="alert-link" href="#">اشتراک ویژه
+                    </a></p>
+                {% endif %}
+                {% else %}
+                {{article.description|safe}}
+                {% endif %}
+            </div>
+        </div>
+        <div>
+            {% render_comments object request %}
+            {% include_bootstrap %}
+        </div>
+    </div>
+</article>
+{% endblock %}

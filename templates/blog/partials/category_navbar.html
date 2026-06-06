@@ -1,0 +1,20 @@
+<div class="collapse navbar-collapse nav" id="navbarResponsive">
+    <a href="{% url 'register' %}" class="btn btn-primary rounded-3 mx-2">ثبت نام</a>
+    <a href="{% url 'login' %}" class="btn btn-primary rounded-3 mx-2">ورود</a>
+    <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="{% url 'blog:home' %}">خانه</a></li>
+        {% for cat in category %}
+            {% if cat.parent == none %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'blog:category' cat.slug %}">{{cat.title}}</a>
+                {% if cat.children.active %}
+                    {% include 'blog/partials/category_loop.html' %}
+                {% endif %}
+            </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+        <form class="form-inline mt-3 d-flex" action="{% url 'blog:search' %}">
+            <input type="text" name="q" class="form-control" placeholder="منو جستو جو">
+            <button style="padding: 8px;" type="submit" class="btn btn-success">جستو جو</button>
+        </form>
+</div>

@@ -1,0 +1,187 @@
+{% extends 'newblog/base.html' %}
+{% load static %}
+{% load ratings %}
+{% load base_tags %}
+{% load comment_tags %}
+{% load humanize %}
+
+ {% block title %}
+{{article.title}}
+    {% endblock %}
+
+     {% block main %}
+
+
+
+        <!-- Start Post Single Wrapper  -->
+        <div class="post-single-wrapper axil-section-gap bg-color-white">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 offset-lg-2">
+                        <!-- Start Banner Area -->
+                        <div class="banner banner-single-post post-formate post-layout pb--40">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <!-- Start Single Slide  -->
+                                        <div class="content-block">
+                                            <!-- Start Post Content  -->
+                                            <div class="post-content">
+                                                <div class="post-cat">
+                                                    <div class="post-cat-list">
+                                                        {% for cat in article.category.active %}
+                                                        <a class="hover-flip-item-wrapper" href="{% url 'blog:category' cat.slug %}">
+                                                            <span class="hover-flip-item">
+                                                                
+                                                                <span data-text="{{cat.title}}"> {{cat.title}} </span>
+                                                                 {% endfor %} 
+                                                            </span>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <h1 class="title">{{article.title}}</h1>
+                                                <!-- Post Meta  -->
+                                                <div class="post-meta-wrapper">
+                                                    <div class="post-meta">
+                                                        <div class="post-author-avatar border-rounded">
+                                                            <img src="{{article.author.profile_image.url}}"  style="width:60px; height:60px; object-fit:cover; border-radius:100%;" alt="Author Images">
+                                                        </div>
+                                                        <div class="content">
+                                                            <h6 class="post-author-name">
+                                                                <a class="hover-flip-item-wrapper" href="{% url 'blog:author' article.author %}">
+                                                                    <span class="hover-flip-item">
+                                                                        <span data-text="{{article.author.get_full_name}}">{{article.author.get_full_name}}</span>
+                                                                    </span>
+                                                                </a>
+                                                            </h6>
+                                                            <ul class="post-meta-list">
+                                                                <li>{{object.jpublish}}</li>
+																<li>{{ object.hits.count }} نفر بازدید</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                    <ul class="social-share-transparent justify-content-end">
+                                        {% if article.author.instagram %}
+                                                <li>
+                                                <a href="{{ article.author.instagram }}" target="_blank">
+                                                <i class="fab fa-instagram"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if article.author.twitter %}
+                                                <li>
+                                                <a href="{{ article.author.twitter }}" target="_blank">
+                                                <i class="fab fa-twitter"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if article.author.email %}
+                                                <li>
+                                                <a href="mailto:{{ article.author.email }}">
+                                                <i class="far fa-envelope"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if article.author.linkedin %}
+                                                <li>
+                                                <a href="{{ article.author.linkedin }}" target="_blank">
+                                                <i class="fab fa-linkedin-in"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+                                    </ul>
+                                                </div>
+                                            </div>
+                                            <!-- End Post Content  -->
+                                        </div>
+                                        <!-- End Single Slide  -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Banner Area -->
+                        <!-- Start Blog Details  -->
+                        <div class="axil-post-details text-justify">
+                            {{article.description|safe}}
+							
+                            
+                            <div class="social-share-block">
+                                <div class="post-like">
+                                    
+                                        <div class="site-heading">
+    
+                                            امتیاز:<div>{% ratings object %}</div>
+                                        </div>
+                                    
+                                    <!-- <a href="#"><i class="fal fa-thumbs-up"></i><span>2.2 نفر لایک</span></a> -->
+                                </div>
+                                <ul class="social-share-transparent justify-content-end">
+                                        {% if article.author.instagram %}
+                                                <li>
+                                                <a href="{{ article.author.instagram }}" target="_blank">
+                                                <i class="fab fa-instagram"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if article.author.twitter %}
+                                                <li>
+                                                <a href="{{ article.author.twitter }}" target="_blank">
+                                                <i class="fab fa-twitter"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if article.author.email %}
+                                                <li>
+                                                <a href="mailto:{{ article.author.email }}">
+                                                <i class="far fa-envelope"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if article.author.linkedin %}
+                                                <li>
+                                                <a href="{{ article.author.linkedin }}" target="_blank">
+                                                <i class="fab fa-linkedin-in"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+                                    </ul>
+                            </div>
+
+                           
+                            <!-- Start Comment Form Area  -->
+                            <div class="axil-comment-area">
+                                
+
+                                <!-- Start Comment Respond  -->
+                               
+                                <div>
+                                    {% render_comments object request %}
+                                    {% include_bootstrap %}
+                                </div>
+                                <!-- End Comment Respond  -->
+
+
+                               
+
+                            </div>
+                            <!-- End Comment Form Area  -->
+
+
+                        </div>
+                        <!-- End Blog Details  -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Post Single Wrapper  -->
+
+      
+        
+
+{% endblock %}

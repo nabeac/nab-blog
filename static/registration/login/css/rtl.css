@@ -1,0 +1,73 @@
+@import url('https://cdn.fontcdn.ir/Font/Persian/Sahel/Sahel.css');
+
+body{
+    direction: rtl !important;
+    text-align: right !important;
+    font-family: "Sahel" !important;
+    font-size: 14px;
+}
+
+.my-font{
+    font-family: "Sahel" !important;
+}
+
+/* .navbar-nav {
+    margin-left: initial !important;
+    margin-right: auto;
+}
+
+header.masthead .site-heading h1 {
+    font-size: 40px !important;
+}
+
+
+/* submenu */
+
+
+/* .nav ul {
+    padding-right: 0;
+}
+.nav ul li {
+    border-bottom: none;
+    height: 86px;
+    line-height: 86px;
+    font-size: 14px;
+    display: inline-block;
+    float: left;
+    margin: 0 auto;
+}
+.nav ul li a {
+    text-decoration: none;
+    color: #000000 ;
+    display: block;
+    transition: .3s background-color;
+    padding: 0 24px;
+}
+.nav ul li a:hover {
+    background-color: #5c89c7;
+    color: #ffff;
+}
+.nav a{
+    border-bottom: none;
+}
+.nav li ul  {
+    position: absolute;
+    display: none;
+    width: inherit;
+}
+.nav li:hover ul {
+    display: block;
+}
+.nav ul li ul li ul {
+    position: absolute;
+    right: 100%;
+    top: 0;
+    display: none !important;
+}
+.nav ul > li > ul > li:hover > ul{
+    display: block !important;
+    flex-direction: column;
+}
+.nav ul > li > ul > li > ul > li:hover > ul{
+    display: block !important;
+} */ */

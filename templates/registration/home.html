@@ -1,0 +1,89 @@
+{% extends 'registration/base.html' %}
+
+{% block title %}{% block meta-title %}
+لیست مقالات
+{% endblock %}{% endblock %}
+
+{% block main %} 
+<div class="row" style="direction: rtl !important;">
+    <div class="col-12">
+        <div class="card">
+            {% if object_list %}
+                <!-- /.card-header -->
+                <div class="card-body table-responsive p-0">
+                    <table class="table table-hover text-wrap">
+                        <thead>
+                            <tr>
+                                <th>عنوان مقاله</th>
+                                <th>تصویر بندانگشتی</th>
+                                <th>دسته بندی</th>
+                                <th>نویسنده</th>
+                                <th>خلاصه</th>
+                                <th>ویژه</th>
+                                <th>انتشار</th>
+                                <th>وضعیت</th>
+                                {% if user.is_superuser %}
+                                    <th>عملیات</th>
+                                {% endif %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for article in object_list %}
+                                <tr>
+                                    <td>
+                                        {% if article.status in 'db'|make_list or user.is_superuser %}
+                                            <a href="{% url 'account:article-update' article.pk %}">{{article.title}}</a>
+                                        {% else %}
+                                            {{article.title}}
+                                        {% endif %}
+                                    </td>
+                                    <td><img src="{{article.thumbnail.url}}" style="width: 100px; height: 75px; border-radius: 5px;" alt="{{article.title}}"></td>
+                                    <td>{{article.category_to_str}}</td>
+                                    <td>{{article.author.get_full_name}}</td>
+                                    <td>{{article.description|striptags|truncatewords:"30"}}</td>
+                                    <td>{{article.published}}</td>
+                                    <td>
+                                        {% if article.is_special %}
+                                            <i class="fa fa-check-circle" style="color: rgb(0, 68, 0);"></i>
+                                        {% else %}
+                                            <i class="fa fa-minus-circle" style="color: rgb(68, 0, 0);"></i>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if article.status == 'p' %}
+                                            <span class="badge badge-success">منتشر شده</span>
+                                            <a target="_blank" href="{% url 'blog:detail' article.slug %}" class="badge badge-primary">نمایش</a>
+                                        {% elif article.status == 'i' %}
+                                            <span class="badge badge-info">درحال بررسی</span>
+                                            {% if user.is_superuser %}
+                                            <a target="_blank" href="{% url 'blog:preview' article.pk %}" class="badge badge-secondary">پیش نمایش</a>
+                                            {% endif %}
+                                        {% else %}
+                                            {% if article.status == 'd' %}
+                                                <span class="badge badge-danger">پیش نویس</span>
+                                            {% else %}
+                                                <span class="badge badge-warning">برگشت داده شده</span>
+                                            {% endif %}
+                                            <a target="_blank" href="{% url 'blog:preview' article.pk %}" class="badge badge-secondary">پیش نمایش</a>
+                                        {% endif %}
+
+                                    </td>
+                                    <td>
+                                        {% if user.is_superuser %}
+                                            <a href="{% url 'account:article-delete' article.pk %}" class="badge badge-danger">حذف</a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+            <h3 class="alert alert-info text-center m-0">هیچ مقاله ای وجود ندارد.</h3>
+            {% endif %}
+                <!-- /.card-body -->
+        </div>
+        <!-- /.card -->
+    </div>
+</div>
+{% endblock %}

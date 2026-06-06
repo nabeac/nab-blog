@@ -1,0 +1,45 @@
+{% extends 'registration/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% block meta-title %}
+پروفایل کاربری
+{% endblock %}{% endblock %}
+
+{% block main %}
+<div class="col-md-12 shadow-lg border-2">
+    <div class="card card-primary ">
+        <div class="card-header">
+            <h3 class="card-title mb-0 float-right">پروفایل کاربری</h3>
+        </div>
+    </div>
+    <div class="card-body">
+        <form enctype="multipart/form-data" method="post">{% csrf_token %}
+            <div class="row">
+                <div class="col-6">
+                    {{ form.username|as_crispy_field }}
+                </div>
+                <div class="col-6">
+                    {{ form.email|as_crispy_field }}
+                </div>
+                <div class="col-12 d-flex flex-column bg-warning">
+                    <h2>تغییر گذرواژه</h2>
+                    <div class="mb-4 mt-2">برای تغییر گذرواژه <a href="{% url 'password_change' %}">کلیک</a></div>
+                </div>
+                <div class="col-12">
+                    {{ form.first_name|as_crispy_field }}
+                </div>
+                <div class="col-6 h-100">
+                    {{ form.last_name|as_crispy_field }}
+                </div>
+                <div class="col-6 h-100">
+                    {{ form.special_user|as_crispy_field }}
+                </div>
+                <div class="col-6 h-100">
+                    {{ form.is_author|as_crispy_field }}
+                </div>
+                <button class="btn btn-success mx-2">ادیت پروفایل</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

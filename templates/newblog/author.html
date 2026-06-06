@@ -1,0 +1,207 @@
+{% extends 'newblog/base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}
+نویسنده 
+{% endblock %}
+
+     {% block main %}
+
+
+
+        <!-- Start Author Area  -->
+        <div class="axil-author-area axil-author-banner bg-color-grey">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="about-author text-right">
+                            <div class="media">
+                                <div class="thumbnail">
+                                    <a href="">
+                                        <img src="{{author.profile_image.url}}"  style="width:150px; height:150px; object-fit:cover; border-radius:100%;" alt="Author Images">
+                                    </a>
+                                </div>
+                                <div class="media-body">
+                                    <div class="author-info">
+                                        <h1 class="title">{{author.get_full_name}}</h1>
+                                        <span class="b3 subtitle">{{author.title}}</span>
+                                    </div>
+                                    <div class="content">
+                                        <p class="b1 description">{{author.bio}}</p>
+                                        <ul class="social-share-transparent size-md">
+                                            
+                                       
+
+                                                {% if author.instagram %}
+                                                <li>
+                                                <a href="{{ author.instagram }}" target="_blank">
+                                                <i class="fab fa-instagram"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if author.twitter %}
+                                                <li>
+                                                <a href="{{ author.twitter }}" target="_blank">
+                                                <i class="fab fa-twitter"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if author.email %}
+                                                <li>
+                                                <a href="mailto:{{ author.email }}">
+                                                <i class="far fa-envelope"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if author.linkedin %}
+                                                <li>
+                                                <a href="{{ author.linkedin }}" target="_blank">
+                                                <i class="fab fa-linkedin-in"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+
+
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Author Area  -->
+
+        <!-- Start Post List Wrapper  -->
+        <div class="axil-post-list-area axil-section-gap bg-color-white">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="page-title text-right">
+                            <h2 class="title mb--40">مقالات این نویسنده</h2>
+                        </div>
+                    </div>
+                    <div class="col-lg-10 col-xl-10">
+                       
+                        
+                        <!-- start Post List -->
+                        {% if object_list %}
+                            {% for article in object_list %}
+
+                        <div class="content-block post-list-view is-active mt--30">
+                            <div class="post-thumbnail">
+                                <a href="{% url 'blog:detail' article.slug %}">
+                                    <img src="{{article.thumbnail.url}}" alt="Post Images">
+                                </a>
+                            </div>
+                            <div class="post-content">
+                                <div class="post-cat">
+                                    <div class="post-cat-list">
+                                        {% for cat in article.category.active %}
+                                        <a class="hover-flip-item-wrapper" href="{% url 'blog:category' cat.slug %}">
+                                            <span class="hover-flip-item">
+                                                <span data-text="{{cat.title}}">{{cat.title}}</span>
+                                            </span>
+                                            {% endfor %} 
+                                        </a>
+                                    </div>
+                                </div>
+                                <h4 class="title"><a href="{% url 'blog:detail' article.slug %}">{{article.title}}</a></h4>
+                                <div class="post-meta-wrapper">
+                                    <div class="post-meta">
+                                        <div class="content">
+                                            <h6 class="post-author-name">
+                                                <a class="hover-flip-item-wrapper" href="{% url 'blog:author' article.author %}">
+                                                    <span class="hover-flip-item">
+                                                        <span data-text="{{article.author.get_full_name}}">{{article.author.get_full_name}}</span>
+                                                    </span>
+                                                </a>
+                                            </h6>
+                                            <ul class="post-meta-list">
+                                                <li>{{article.jpublish}}</li>
+                                                 
+                                                <li>3 دقیقه زمان برای مطالعه</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <ul class="social-share-transparent justify-content-end">
+                                        {% if author.instagram %}
+                                                <li>
+                                                <a href="{{ author.instagram }}" target="_blank">
+                                                <i class="fab fa-instagram"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if author.twitter %}
+                                                <li>
+                                                <a href="{{ author.twitter }}" target="_blank">
+                                                <i class="fab fa-twitter"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if author.email %}
+                                                <li>
+                                                <a href="mailto:{{ author.email }}">
+                                                <i class="far fa-envelope"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% if author.linkedin %}
+                                                <li>
+                                                <a href="{{ author.linkedin }}" target="_blank">
+                                                <i class="fab fa-linkedin-in"></i>
+                                                </a>
+                                                </li>
+                                                {% endif %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Post List  -->
+
+                            {%endfor%}
+                            {%endif%}
+                        <!-- End Post List  -->
+
+                    </div>
+                    <div class="col-lg-4 col-xl-4 mt_md--40 mt_sm--40">
+                        <!-- Start Sidebar Area  -->
+                        
+                                        <!-- pager -->
+        <div class="axil-pagination d-flex justify-content-center gap-3 mt-4 mt--30" style="text-align: center;">
+    <ul class="pagination">
+        {% if page_obj.has_previous %}
+            <li>
+                <a href="?page={{ page_obj.previous_page_number }}" class="page-link">
+                    <i class="fas fa-angle-right"></i>
+                </a>
+            </li>
+        {% endif %}
+
+        <li class="active"><a>  {{ page_obj.number }}  </a></li>
+
+        {% if page_obj.has_next %}
+            <li class="px-4 ">
+                <a href="?page={{ page_obj.next_page_number }}" class="page-link">
+                    <i class="fas fa-angle-left"></i>
+                </a>
+            </li>
+        {% endif %}
+    </ul>
+        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+{% endblock %}

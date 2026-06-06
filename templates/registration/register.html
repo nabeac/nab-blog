@@ -1,0 +1,66 @@
+{% load static %}
+{% load widget_tweaks %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+    <link rel="stylesheet" href="{% static 'registration/login/css/login.css' %}">
+</head>
+
+<body>
+    <div class="login-clean">
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger text-center">
+                {% for error in form.non_field_errors %}
+                    <span class="text-danger">{{error}}</span>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <form method="post">{% csrf_token %}
+            <h2 class="text-center ">ثبت نام در سایت</h2>
+            <div class="illustration"><i class="icon ion-ios-navigate"></i></div>
+            <div class="form-group text-right"><label for="username">نام کاربری</label>{{form.username|add_class:'form-control'}}</div>
+            {% if form.username.errors %}
+                <div class="alert alert-danger text-center">
+                    {% for error in form.username.errors %}
+                        <span class="text-danger">{{error}}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <div class="form-group text-right"><label for="username">ایمیل</label>{{form.email|add_class:'form-control'}}</div>
+            {% if form.email.errors %}
+                <div class="alert alert-danger text-center">
+                    {% for error in form.email.errors %}
+                        <span class="text-danger">{{error}}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <div class="form-group text-right"><label>پسوورد{{form.password1|add_class:'form-control'}}</div></label>
+            {% if form.password1.errors %}
+                <div class="alert alert-danger text-center">
+                    {% for error in form.password1.errors %}
+                        <span class="text-danger">{{error}}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <div class="form-group text-right"><label>تایید پسوورد{{form.password2|add_class:'form-control'}}</div></label>
+            {% if form.password2.errors %}
+                <div class="alert alert-danger text-center">
+                    {% for error in form.password2.errors %}
+                        <span class="text-danger">{{error}}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <div class="form-group"><button class="btn btn-primary btn-block" type="submit">ورود</button></div>
+            اگر حساب کاربری دارید <a href="{% url 'login' %}" class="">وارد</a> شوید</form>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

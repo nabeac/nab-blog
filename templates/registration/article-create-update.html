@@ -1,0 +1,63 @@
+{% extends 'registration/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% block meta-title %}
+افزودن مقالات
+{% endblock %}{% endblock %}
+
+{% block main %}
+<div class="col-md-12 shadow-lg border-2">
+    <div class="card card-primary ">
+        <div class="card-header">
+            <h3 class="card-title mb-0 float-right">افزودن مقاله</h3>
+        </div>
+    </div>
+    <div class="card-body">
+        <form enctype="multipart/form-data" method="post">{% csrf_token %}
+            <div class="row">
+                <div class="col-6">
+                    {{ form.title|as_crispy_field }}
+                </div>
+                <div class="col-6">
+                    {{ form.slug|as_crispy_field }}
+                </div>
+                <div class="col-12">
+                    {{ form.description|as_crispy_field }}
+                </div>
+                <div class="col-6 h-100">
+                    {{ form.category|as_crispy_field }}
+                </div>
+                <div class="col-6">
+                    {{ form.thumbnail|as_crispy_field }}
+                </div>
+                <div class="col-6">
+                    {{ form.publish|as_crispy_field }}
+                </div>
+
+                {% if user.is_superuser %}
+                <div class="col-6">
+                    {{ form.author|as_crispy_field }}
+                </div>
+                <div class="col-6">
+                    {{ form.status|as_crispy_field }}
+                </div>
+                {% else %}
+                    <select name="status" class="select form-control col-6" style="margin-top: 2rem;" required="" id="id_status">
+                        <option value="d">پیش نویس</option>
+                        <option value="i">ارسال به ادمین</option>
+                    </select>
+                {% endif %}
+                <div class="col-6" id="special"
+                    style="position: unset !important; margin-top: 0 !important; margin-left: 0 !important;">
+                    {{ form.is_special }}<label for="special">مقاله ویژه</label>
+                </div>
+                <button class="btn btn-success mx-2">افزودن مقاله</button>
+                {% if user.is_superuser and request.resolver_match.kwargs.pk %}
+                <a href="{% url 'account:article-delete' request.resolver_match.kwargs.pk %}"
+                    class="btn btn-danger">حذف</a>
+                {% endif %}
+        </form>
+    </div>
+</div>
+
+{% endblock %}

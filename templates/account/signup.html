@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>ثبت نام</title>
+    <style>
+        body {
+            background: #f4f4f4;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            padding-top: 60px;
+        }
+        .form-box {
+            background: white;
+            padding: 25px;
+            width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px #00000015;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        button {
+            margin-top: 15px;
+            width: 100%;
+            background: #4c7fff;
+            padding: 12px;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #2f5ef0;
+        }
+        .msg {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-box">
+    <h2 style="text-align:center">ثبت نام</h2>
+
+    {% if messages %}
+        <div class="msg">
+        {% for msg in messages %}
+            {{ msg }}
+        {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="full_name" placeholder="نام و نام خانوادگی">
+        <input type="text" name="phone" placeholder="شماره موبایل">
+        <input type="email" name="email" placeholder="ایمیل">
+        <input type="password" name="password" placeholder="رمز عبور">
+        <button type="submit">ثبت نام</button>
+    </form>
+</div>
+
+</body>
+</html>

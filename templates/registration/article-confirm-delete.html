@@ -1,0 +1,25 @@
+{% extends 'registration/base.html' %}
+
+{% block title %}{% block meta-title %}
+   حذف مقاله
+{% endblock %}{% endblock %}
+
+{% block main %}
+<div class="d-flex justify-content-center">
+    <div class="col-md-8 shadow-lg border-2">
+        <div class="card card-danger">
+            <div class="card-header">
+                <h3 class="card-title mb-0 float-right">حذف مقاله</h3>
+            </div>
+        </div>
+        <div class="card-body text-center p-4">
+            <form method="post">{% csrf_token %}
+                <p class="py-2">آیا از حدف مقاله *{{object}}* از *{{object.author.get_full_name}}* مطمئن هستید؟</p>
+                <button class="btn btn-danger" type="submit" value="confirm">حذف</button>
+                <a href="{% url 'account:home' %}" class="btn btn-info">لغو حذف</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

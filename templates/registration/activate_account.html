@@ -1,0 +1,5 @@
+{% autoescape off %}
+سلام {{ user.username }},
+لطفا روی لینک ورود کلیک کنید,
+http://{{ domain }}{% url 'activate' uidb64=uid token=token %}
+{% endautoescape %}

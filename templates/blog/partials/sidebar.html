@@ -1,0 +1,15 @@
+<div class="popular_articles mx-4">
+    <h4>{{ title }}</h4>
+    <hr>
+    {% for a in articles %}
+        <div class="d-flex justify-content-around text-right">
+            <a href="{% url 'blog:detail' a.slug %}">{{a.title}}</a>
+            {% if title == "مقالات پر بازدید" %}
+                <span> بازدید ها: {{ a.hits.count }} </span>
+            {% endif %}
+            {% if title == "مقالات داغ ما"  %}
+                <span> کامنت ها: {{ a.comments.count }} </span>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>

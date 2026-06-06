@@ -1,0 +1,89 @@
+{% extends 'newblog/base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}
+    {{ category.title }}
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-10">
+            
+            <h2 class="text-center mt--50">جستجو درباره : {{ category.title }} </h2>
+            <br><br>
+
+            {% if object_list %}
+                {% for article in object_list %}
+                    <!-- Start Post List -->
+                    <div class="content-block post-list-view is-active mt--30">
+                        <div class="post-thumbnail">
+                            <a href="{% url 'blog:detail' article.slug %}">
+                                <img src="{{ article.thumbnail.url }}" alt="{{ article.title }}">
+                            </a>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-cat">
+                                <div class="post-cat-list">
+                                    {% for cat in article.category.active %}
+                                        <a class="hover-flip-item-wrapper" href="{% url 'blog:category' cat.slug %}">
+                                            <span class="hover-flip-item">
+                                                <span data-text="{{ cat.title }}">{{ cat.title }}</span>
+                                            </span>
+                                        </a>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            
+                            <h4 class="title">
+                                <a href="{% url 'blog:detail' article.slug %}">{{ article.title }}</a>
+                            </h4>
+                            
+                            <div class="post-meta-wrapper">
+                                <div class="post-meta">
+                                    <div class="content">
+                                        <h6 class="post-author-name">
+                                            <a class="hover-flip-item-wrapper" href="{% url 'blog:author' article.author.username %}">
+                                                <span class="hover-flip-item">
+                                                    <span data-text="{{ article.author.get_full_name }}">{{ article.author.get_full_name }}</span>
+                                                </span>
+                                            </a>
+                                        </h6>
+                                        <ul class="post-meta-list">
+                                            <li>{{ article.jpublish }}</li>
+                                            <li>3 دقیقه زمان مطالعه</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <ul class="social-share-transparent justify-content-end">
+                                    {% if article.author.instagram %}
+                                        <li><a href="{{ article.author.instagram }}" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                                    {% endif %}
+
+                                    {% if article.author.twitter %}
+                                        <li><a href="{{ article.author.twitter }}" target="_blank"><i class="fab fa-twitter"></i></a></li>
+                                    {% endif %}
+
+                                    {% if article.author.linkedin %}
+                                        <li><a href="{{ article.author.linkedin }}" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+                                    {% endif %}
+
+                                    {% if article.author.email %}
+                                        <li><a href="mailto:{{ article.author.email }}"><i class="far fa-envelope"></i></a></li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Post List -->
+                {% endfor %}
+            {% else %}
+                <p class="text-center">مقاله‌ای در این دسته‌بندی پیدا نشد.</p>
+            {% endif %}
+
+        </div> <!-- end col-lg-10 -->
+    </div> <!-- end row -->
+</div> <!-- end container -->
+{% endblock %}

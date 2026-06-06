@@ -1,0 +1,90 @@
+{% extends "newblog/base.html" %}
+{% load static %}
+
+{% block title %}
+تماس با ما 
+{% endblock %}
+
+{% block main %}
+
+
+    <!-- Start Post List Wrapper  -->
+    <div class="axil-post-list-area axil-section-gap bg-color-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 col-xl-8">
+
+                    <div class="axil-about-us text-justify">
+                        <div >
+                            {{ site_settings.contact_text|safe }}
+
+
+                            <p class="primary-color">
+                                پست الکترونیکی:
+                                <a href="mailto:{{ site_settings.email }}">{{ site_settings.email}}</a>
+                            </p>
+                        </div>
+
+                        <!-- Start Contact Form  -->
+                        <div class="axil-section-gapTop axil-contact-form-area">
+                            <h4 class="title mb--10">فرم ارسال درخواست</h4>
+                            <p class="b3 mb--30">آدرس ایمیل شما منتشر نخواهد شد. همه موارد لازم هستند.</p>
+
+                            <form method="POST"  class=" contact-form--1 row">
+                                {% csrf_token %}
+
+                                <div class="col-lg-4 col-md-4 col-12">
+                                    <div class="form-group">
+                                        <label for="name">نام و نام خانوادگی</label>
+                                        {{ form.name }}
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-4 col-md-4 col-12">
+                                    <div class="form-group">
+                                        <label for="phone">شماره تماس</label>
+                                        {{ form.phone }}
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-4 col-md-4 col-12">
+                                    <div class="form-group">
+                                        <label for="email">پست الکترونیکی</label>
+                                        {{ form.email }}
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="message">متن درخواست</label>
+                                        {{ form.message }}
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-submit">
+                                        <button type="submit" class=" button-rounded btn-primary">
+    ارسال
+</button>
+
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <!-- End Contact Form  -->
+
+                    </div>
+
+                </div>
+
+                <!-- Sidebar
+                <div class="col-lg-4 col-xl-4 mt_md--40 mt_sm--40">
+         
+                </div> -->
+
+            </div>
+        </div>
+    </div>
+
+
+{% endblock %}
