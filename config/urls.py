@@ -20,7 +20,10 @@ from account.views import login_view, signup
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls import handler404
 from account.views import logout_view
+from django.views.static import serve
+from django.conf.urls.static import static
 from django.shortcuts import render
+from . import settings
 
 def custom_404(request, exception):
     return render(request, '404.html', status=404)
@@ -37,7 +40,15 @@ urlpatterns = [
     path('comment/', include('comment.urls')),
     path('logout', logout_view, name='logout'),
     path("ckeditor/", include("ckeditor_uploader.urls"))
-]
+]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+
+
+if not settings.DEBUG:
+    urlpatterns += [
+        path('media/<path:path>', serve, {
+            'document_root': settings.MEDIA_ROOT,
+        }),]
 
 urlpatterns += i18n_patterns(
     path('admin/', admin.site.urls),

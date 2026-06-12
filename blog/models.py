@@ -8,6 +8,7 @@ from ckeditor_uploader.fields import RichTextUploadingField
 from django.contrib.contenttypes.fields import GenericRelation
 from comment.models import Comment
 
+
 class CategoryManager(models.Manager):
     def active(self):
         return self.filter(status=True)

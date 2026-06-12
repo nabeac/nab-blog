@@ -31,6 +31,7 @@ from blog.models import Article
 # def home(request):
 #     return render(request, 'registration/home.html')
 
+
 class ArticleList(AuthorsAccessMixin, ListView):
     template_name = 'registration/home.html'
 
