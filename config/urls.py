@@ -36,7 +36,6 @@ urlpatterns = [
     path('register/', signup, name='register'),
     # re_path(r'^activate/(?P<uidb64>[0-9A-Za-z_\-]+)/(?P<token>[0-9A-Za-z]{1,13}-[0-9A-Za-z]{1,33})/$', activate, name='activate'),
     re_path(r'^ratings/', include('star_ratings.urls', namespace='ratings')),
-    path('account/', include("account.urls")),
     path('comment/', include('comment.urls')),
     path('logout', logout_view, name='logout'),
     path("ckeditor/", include("ckeditor_uploader.urls"))
