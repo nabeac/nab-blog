@@ -6,11 +6,10 @@ from .views import (ArticleList,
                     ArticleUpdate,
                     ArticleDelete,
                     Profile,
-                    home
                     )
 
 app_name = "account"
-# urlpatterns = [
+urlpatterns = []
 #     path("logout/", views.LogoutView.as_view(), name="logout"),
 #     path(
 #         "password_change/", PasswordChange.as_view(), name="password_change"

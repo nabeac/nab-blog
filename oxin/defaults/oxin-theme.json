@@ -1,0 +1,144 @@
+{
+  "version": "4.0",
+  "description": "لندینگ پیج تخصصی بازاریابی دیجیتال و سئو",
+  
+  "theme_settings": {
+    "available_themes": ["light", "dark", "marketing_blue", "agency_orange", "corporate_gray"],
+    "default_theme": "light",
+    "css_variables": {
+      "light": {
+        "--primary-color": "#2563EB",
+        "--secondary-color": "#7C3AED",
+        "--accent-color": "#F59E0B",
+        "--background-color": "#FFFFFF",
+        "--surface-color": "#F3F4F6",
+        "--text-primary": "#111827",
+        "--text-secondary": "#6B7280",
+        "--border-color": "#E5E7EB",
+        "--success-color": "#10B981",
+        "--card-radius": "16px",
+        "--card-shadow": "0 20px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02)"
+      },
+      "marketing_blue": {
+        "--primary-color": "#1E40AF",
+        "--secondary-color": "#3B82F6",
+        "--accent-color": "#F97316",
+        "--background-color": "#EFF6FF",
+        "--surface-color": "#FFFFFF",
+        "--text-primary": "#1E3A8A",
+        "--text-secondary": "#475569",
+        "--border-color": "#BFDBFE",
+        "--success-color": "#059669",
+        "--card-radius": "12px",
+        "--card-shadow": "0 4px 6px -1px rgba(0,0,0,0.1)"
+      }
+    }
+  },
+
+  "blocks": [
+      {
+      "id": "block_1",
+      "type": "hero",
+      "order": 1,
+      "is_active": true,
+      "template": "hero.html",
+      "data": {
+        "title": "یک استراتژی بازاریابی مشتری محور بسازید",
+        "subtitle": "متنى آزمایشى و بی‌معنى در صنعت چاپ",
+        "buttons": [
+          {"text": "شروع کنید", "link": "/start", "type": "primary"}
+        ],
+        "background": {
+          "type": "gradient",
+          "value": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+        }
+      }
+    },
+      {
+      "id": "block_2",
+      "type": "services",
+      "order": 2,
+      "is_active": true,
+      "template": "services.html",
+      "data": {
+        "title": "خدمات ما",
+        "columns": 4,
+        "items": [
+          {
+            "id": "service_001",
+            "icon": "fa-chart-line",
+            "title": "بازاریابی دیجیتال",
+            "description": "عزاداری باید توسط امواج و هر دریاجه منتشر شود",
+            "link": "/services/digital-marketing"
+          },
+          {
+            "id": "service_002",
+            "icon": "fa-user-check",
+            "title": "تجربه کاربر",
+            "description": "عزاداری باید توسط امواج و هر دریاجه منتشر شود"
+          }
+        ]
+      }
+    },
+      {
+      "id": "block_3",
+      "type": "stats",
+      "order": 3,
+      "is_active": true,
+      "data": {
+        "items": [
+          {
+            "id": "stat_1",
+            "value": 76,
+            "suffix": "%",
+            "label": "دروازه‌ای دست نخورده",
+            "prefix": "",
+            "decimals": 0
+          },
+          {
+            "id": "stat_2",
+            "value": 14,
+            "suffix": "+",
+            "label": "14 روز آزمایشی رایگان"
+          }
+        ]
+      },
+      "template": "stats.html"
+    },
+      {
+      "id": "block_4",
+      "type": "faq",
+      "order": 4,
+      "is_active": true,
+      "data": {
+        "title": "سوال ها و جواب ها",
+        "items": [
+          {
+            "id": "faq_001",
+            "question": "شروع کار با Martex",
+            "answer": "می گویند متن در صنعت چاپ و صفحه آرایی...",
+            "order": 1
+          },
+          {
+            "id": "faq_002",
+            "question": "چگونه یک طرح را انتخاب کنم؟",
+            "answer": "متنى آزمایشى و بى معنى در صنعت چاپ...",
+            "order": 2
+          }
+        ],
+        "display_mode": "accordion",
+        "allow_multiple_open": false
+      },
+      "template": "faq.html"
+    }
+    ],
+
+  "global_settings": {
+    "site_name": "Martex Marketing",
+    "site_tagline": "استراتژی بازاریابی مشتری‌محور",
+    "default_theme": "light",
+    "allow_user_theme_change": true,
+    "enable_animations": true,
+    "enable_lazy_load": true
+  }
+}

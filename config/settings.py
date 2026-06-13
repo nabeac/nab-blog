@@ -63,6 +63,9 @@ INSTALLED_APPS = [
     "ckeditor",
     "ckeditor_uploader",
 
+    'oxin',
+    'django_admin_json_editor',
+    'django_json_widget',
 
     # 'allauth',
     # 'allauth.account',
