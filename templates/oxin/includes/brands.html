@@ -1,0 +1,29 @@
+{% load static %}
+
+<div id="brands-1"
+    class="pt-80 pb-100 brands-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-9">
+                <div class="brands-title mb-50">
+                    <h5 class="s-18">Oxin مورد علاقه و اعتماد هزاران نفر است:</h5>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col text-center">
+                <div class="owl-carousel brands-carousel-5">
+                    {% for item in data.items %}
+                        <div class="brand-logo">
+                            <a href="#"><img class="img-fluid light-theme-img"
+                                    src="{% static item.image %}"
+                                    alt="{{ item.id }}"></a><a href="#"><img class="img-fluid dark-theme-img"
+                                    src="{% static item.image %}"
+                                    alt="brand-logo"></a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

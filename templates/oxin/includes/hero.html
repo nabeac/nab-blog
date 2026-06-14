@@ -1,0 +1,23 @@
+{% load static %}
+
+<section id="hero-1"
+    class="bg--scroll hero-section">
+    <div class="container">
+        <div class="row d-flex align-items-center">
+            <div class="col-md-6">
+                <div class="hero-1-txt color--white wow fadeInRight">
+                    <h2 class="s-58 w-700">{{ data.title }}</h2>
+                    <p class="p-xl">{{ data.subtitle }}</p>
+                    {% for btn in data.buttons %}
+                        <a href="{% url btn.link %}" class="btn r-04 btn--theme hover--tra-white">{{ btn.text }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="hero-1-img wow fadeInLeft"><img class="img-fluid"
+                        src="{% static 'oxin/assets/images/heros/hero-1-img.png' %}"
+                        alt="hero-image"></div>
+            </div>
+        </div>
+    </div>
+</section>

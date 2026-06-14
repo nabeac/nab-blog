@@ -31,6 +31,7 @@ def custom_404(request, exception):
 handler404 = custom_404
 urlpatterns = [
     path('', include("blog.urls")),
+    path('oxin/', include("oxin.urls")),
     # path('', include("django.contrib.auth.urls")),
     path("login/", login_view, name="login"),
     path('register/', signup, name='register'),

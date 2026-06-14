@@ -1,0 +1,16 @@
+{% extends 'oxin/base.html' %}
+{% load static %}
+
+{% block content %}
+    {% include 'oxin/header.html' %}
+
+    <!-- dynamic includes -->
+    {% for block in blocks %}
+        {% include block.template with data=block.data %}
+    {% endfor %}
+    
+    <!-- show The last three blogs -->
+    {% include 'oxin/partials/last-blog.html'  with blogs=blogs %}
+    
+    {% include 'oxin/footer.html' %}
+{% endblock %}

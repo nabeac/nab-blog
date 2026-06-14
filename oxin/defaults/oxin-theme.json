@@ -36,17 +36,17 @@
   },
 
   "blocks": [
-      {
+    {
       "id": "block_1",
       "type": "hero",
       "order": 1,
       "is_active": true,
-      "template": "hero.html",
+      "template": "oxin/includes/hero.html",
       "data": {
-        "title": "یک استراتژی بازاریابی مشتری محور بسازید",
+        "title": "محتوا کلید ایجاد مخاطب است",
         "subtitle": "متنى آزمایشى و بی‌معنى در صنعت چاپ",
         "buttons": [
-          {"text": "شروع کنید", "link": "/start", "type": "primary"}
+          {"text": "شروع کنید", "link": "blog:contact", "type": "pink"}
         ],
         "background": {
           "type": "gradient",
@@ -54,82 +54,126 @@
         }
       }
     },
-      {
+    {
       "id": "block_2",
       "type": "services",
       "order": 2,
       "is_active": true,
-      "template": "services.html",
+      "template": "oxin/includes/services.html",
       "data": {
-        "title": "خدمات ما",
+        "title": "یک استراتژی بازاریابی مشتری محور بسازید",
+        "subtitle": "متنی آزمایشی و بیمعنی در صنعت چاپ، صفحه آرایی",
         "columns": 4,
         "items": [
           {
-            "id": "service_001",
+            "id": "service_1",
             "icon": "fa-chart-line",
             "title": "بازاریابی دیجیتال",
             "description": "عزاداری باید توسط امواج و هر دریاجه منتشر شود",
             "link": "/services/digital-marketing"
           },
           {
-            "id": "service_002",
+            "id": "service_2",
+            "icon": "fa-user-check",
+            "title": "تحقیقات بازار",
+            "description": "عزاداری باید توسط امواج و هر دریاچه منتشر شود"
+          },
+          {
+            "id": "service_3",
             "icon": "fa-user-check",
             "title": "تجربه کاربر",
+            "description": "عزاداری باید توسط امواج و هر دریاجه منتشر شود"
+          },
+          {
+            "id": "service_4",
+            "icon": "fa-user-check",
+            "title": "خدمات سئو",
             "description": "عزاداری باید توسط امواج و هر دریاجه منتشر شود"
           }
         ]
       }
     },
-      {
+    {
       "id": "block_3",
-      "type": "stats",
+      "type": "brand",
       "order": 3,
       "is_active": true,
+      "template": "oxin/includes/brands.html",
       "data": {
         "items": [
           {
-            "id": "stat_1",
-            "value": 76,
-            "suffix": "%",
-            "label": "دروازه‌ای دست نخورده",
-            "prefix": "",
-            "decimals": 0
+            "id": "brand_1",
+            "image": "/oxin/assets/images/brands/brand-1.png"
           },
           {
-            "id": "stat_2",
-            "value": 14,
-            "suffix": "+",
-            "label": "14 روز آزمایشی رایگان"
+            "id": "brand_2",
+            "image": "/oxin/assets/images/brands/brand-2.png"
+          },
+          {
+            "id": "brand_3",
+            "image": "/oxin/assets/images/brands/brand-3.png"
+          },
+          {
+            "id": "brand_4",
+            "image": "/oxin/assets/images/brands/brand-4.png"
+          },
+          {
+            "id": "brand_5",
+            "image": "/oxin/assets/images/brands/brand-5.png"
           }
         ]
-      },
-      "template": "stats.html"
+      }
     },
-      {
+    {
       "id": "block_4",
       "type": "faq",
       "order": 4,
       "is_active": true,
+      "template": "oxin/includes/faq.html",
       "data": {
         "title": "سوال ها و جواب ها",
+        "subtitle": "متنی آزمایشی و بیمعنی در صنعت چاپ، صفحه آرایی",
         "items": [
           {
-            "id": "faq_001",
+            "id": 1,
             "question": "شروع کار با Martex",
             "answer": "می گویند متن در صنعت چاپ و صفحه آرایی...",
             "order": 1
           },
           {
-            "id": "faq_002",
+            "id": 2,
             "question": "چگونه یک طرح را انتخاب کنم؟",
             "answer": "متنى آزمایشى و بى معنى در صنعت چاپ...",
             "order": 2
+          },
+          {
+            "id": 3,
+            "question": "چگونه یک طرح را انتخاب کنم؟",
+            "answer": "متنى آزمایشى و بى معنى در صنعت چاپ...",
+            "order": 3
+          },
+          {
+            "id": 4,
+            "question": "چگونه یک طرح را انتخاب کنم؟",
+            "answer": "متنى آزمایشى و بى معنى در صنعت چاپ...",
+            "order": 4
+          },
+          {
+            "id": 5,
+            "question": "چگونه یک طرح را انتخاب کنم؟",
+            "answer": "متنى آزمایشى و بى معنى در صنعت چاپ...",
+            "order": 5
+          },
+          {
+            "id": 6,
+            "question": "چگونه یک طرح را انتخاب کنم؟",
+            "answer": "متنى آزمایشى و بى معنى در صنعت چاپ...",
+            "order": 6
           }
         ],
         "display_mode": "accordion",
         "allow_multiple_open": false
-      },
-      "template": "faq.html"
+      }
     }
     ],
 

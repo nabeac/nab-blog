@@ -1,0 +1,43 @@
+<section id="blog-1"
+    class="py-100 blog-section division">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-9">
+                <div class="section-title mb-70">
+                    <h2 class="s-50 w-700">مقالات و منابع</h2>
+                    <p class="s-21 color--grey">متنی آزمایشی و بیمعنی در صنعت چاپ، صفحه آرایی و</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            {% for blog in blogs %}
+                <div class="col-md-6 col-lg-4">
+                    <div id="bp-1-1"
+                        class="blog-post wow fadeInUp">
+                        <div class="blog-post-img mb-35"><img class="img-fluid r-16"
+                                src="{{ blog.thumbnail.url }}"
+                                alt="blog-post-image"></div>
+                        <div class="blog-post-txt">
+                            <span class="post-tag color--theme">{% for cat in blog.category.all %}{{ cat }} {% if not forloop.last %} ,{% endif %} {% endfor %}</span>
+                            <h6 class="s-20 w-700"><a href="single-post.html">{{ blog.title }}</a></h6>
+                            <p>{{ blog.description|safe }}</p>
+                            <div class="blog-post-meta mt-20">
+                                <ul class="post-meta-list ico-10">
+                                    <li>
+                                        <p class="p-sm w-500">{{ blog.author.last_name }}</p>
+                                    </li>
+                                    <li class="meta-list-divider">
+                                        <p><span class="flaticon-minus"></span></p>
+                                    </li>
+                                    <li>
+                                        <p class="p-sm">{{ blog.jpublish }}</p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

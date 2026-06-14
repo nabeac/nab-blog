@@ -1,0 +1,19 @@
+body{
+    direction: rtl;
+    text-align: right;
+}
+
+.owl-carousel .owl-stage-outer {
+    position: relative;
+    overflow: hidden;
+    /* -webkit-transform: translate3d(0, 0, 0); */
+    direction: ltr;
+}
+
+.brand{
+    text-align: right !important;
+}
+
+.brand.left h3{
+    font-size: 1rem !important;
+}

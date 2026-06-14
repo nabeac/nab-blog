@@ -1,0 +1,93 @@
+{% load static %}
+
+<header id="header"
+    class="tra-menu navbar-light white-scroll">
+    <div class="header-wrapper">
+        <div class="wsmobileheader clearfix">
+            <span class="smllogo"><img src="{% static 'oxin/assets/images/logos/logo-pink.png' %}"
+                    alt="mobile-logo"></span><a id="wsnavtoggle"
+                class="wsanimated-arrow"><span></span></a>
+        </div>
+        <div class="wsmainfull menu clearfix">
+            <div class="wsmainwp clearfix">
+                <div class="desktoplogo"><a href="#hero-1"
+                        class="logo-black"><img class="light-theme-img"
+                            src="{% static 'oxin/assets/images/logos/logo-pink.png' %}"
+                            alt="logo"><img class="dark-theme-img"
+                            src="{% static 'oxin/assets/images/logos/logo-pink-white.png' %}"
+                            alt="logo"></a></div>
+                <div class="desktoplogo"><a href="#hero-1"
+                        class="logo-white"><img src="{% static 'oxin/assets/images/logos/logo-white.png' %}"
+                            alt="logo"></a></div>
+                <nav class="wsmenu clearfix">
+                    <ul class="wsmenu-list nav-theme">
+                        <li aria-haspopup="true">
+                            <a href="{% url 'blog:contact' %}"
+                                class="h-link">درباره ما</a>
+                            <!-- <ul class="sub-menu">
+                                <li aria-haspopup="true"><a href="#lnk-1">چرا مارتکس؟</a></li>
+                                <li aria-haspopup="true"><a href="#lnk-2">ادغام ها</a></li>
+                                <li aria-haspopup="true"><a href="#lnk-3">چگونه کار می کند</a></li>
+                                <li aria-haspopup="true"><a href="#features-2">بهترین راه حل ها</a></li>
+                                <li aria-haspopup="true"><a href="#reviews-1">گواهینامه ها</a></li>
+                            </ul> -->
+                        </li>
+                        <li class="nl-simple"
+                            aria-haspopup="true"><a href="#features-6"
+                                class="h-link">امکانات</a></li>
+                        <li aria-haspopup="true"
+                            class="mg_link">
+                            <a href="#"
+                                class="h-link">صفحات<span class="wsarrow"></span></a>
+                            <div class="wsmegamenu w-75 clearfix">
+                                <div class="container">
+                                    <div class="row">
+                                        <ul class="col-md-12 col-lg-3 link-list">
+                                            <li class="fst-li"><a href="{% url 'blog:contact' %}">درباره ما</a></li>
+                                            <!-- <li><a href="team.html">تیم ما</a></li> -->
+                                            <!-- <li><a href="careers.html">مشاغل<span class="sm-info">4</span></a></li> -->
+                                            <!-- <li><a href="career-role.html">جزئیات شغلی</a></li> -->
+                                            <li><a href="{% url 'blog:contact' %}">با ما تماس بگیرید</a></li>
+                                        </ul>
+                                        <!-- <ul class="col-md-12 col-lg-3 link-list">
+                                            <li><a href="features.html">ویژگی های اصلی</a></li>
+                                            <li class="fst-li"><a href="projects.html">پروژه های ما</a></li>
+                                            <li><a href="project-details.html">جزئیات پروژه</a></li>
+                                            <li><a href="reviews.html">گواهینامه ها</a></li>
+                                            <li><a href="download.html">صفحه دانلود</a></li>
+                                        </ul> -->
+                                        <!-- <ul class="col-md-12 col-lg-3 link-list">
+                                            <li class="fst-li"><a href="pricing-1.html">صفحه قیمت گذاری شماره 1</a></li>
+                                            <li><a href="pricing-1.html">صفحه قیمت گذاری شماره 2</a></li>
+                                            <li><a href="faqs.html">صفحه سوالات متداول</a></li>
+                                            <li><a href="help-center.html">مرکز کمک</a></li>
+                                            <li><a href="404.html">404 صفحه</a></li>
+                                        </ul> -->
+                                        <ul class="col-md-12 col-lg-3 link-list">
+                                            <li class="fst-li"><a href="{% url 'blog:home' %}">لیست وبلاگ</a></li>
+                                            <!-- <li><a href="single-post.html">پست وبلاگ منفرد</a></li> -->
+                                            <li><a href="{% url 'login' %}">صفحه ورود</a></li>
+                                            <li><a href="{% url 'register' %}">صفحه ثبت نام</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <!-- <li class="nl-simple"
+                            aria-haspopup="true"><a href="pricing-1.html"
+                                class="h-link">قیمت گذاری</a></li> -->
+                        <li class="nl-simple"
+                            aria-haspopup="true"><a href="#faqs-3"
+                                class="h-link">سوالات متداول</a></li>
+                        <li class="nl-simple reg-fst-link mobile-last-link"
+                            aria-haspopup="true"><a href="{% url 'login' %}"
+                                class="h-link">ورود</a></li>
+                        <li class="nl-simple"
+                            aria-haspopup="true"><a href="{% url 'register' %}"
+                                class="btn r-04 btn--theme hover--tra-white last-link">ثبت نام</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>

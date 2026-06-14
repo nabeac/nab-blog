@@ -1,0 +1,51 @@
+<section id="faqs-3"
+    class="pt-100 faqs-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-9">
+                <div class="section-title mb-70">
+                    <h2 class="s-50 w-700">{{ data.title }}</h2>
+                    <p class="s-21 color--grey">{{ data.subtitle }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="faqs-3-questions">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="questions-holder">
+                        <div class="question mb-35 wow fadeInUp">
+                            {% for item in data.first_items %}
+                            <h5 class="s-22 w-700">
+                                <span>{{ item.id }}.</span>{{ item.question }}
+                            </h5>
+                            <p class="color--grey">می گویند متن در صنعت چاپ و صفحه آرایی و طراحی گرافیکی تجربی و بی معنی است. طراح گرافیک از این متن تا عنوان عنصر از ترکیب بندی باند برای پرکردن صفحه و شکل اولیه ظاهر</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="questions-holder">
+                        <div class="question mb-35 wow fadeInUp">
+                            {% for item in data.second_items %}
+                            <h5 class="s-22 w-700">
+                                <span>{{ item.id }}</span>{{ item.question }}
+                            </h5>
+                            <p class="color--grey">{{ item.answer }}</p>
+                            {% endfor %}                            
+                        </div>
+                    </div>
+                </div> 
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="more-questions mt-40">
+                    <div class="more-questions-txt bg--white-400 r-100">
+                        <p class="p-lg">سوالی دارید؟<a href="{% url 'blog:contact' %}"
+                                class="color--theme">در تماس باشید</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

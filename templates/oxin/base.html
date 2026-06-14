@@ -1,0 +1,104 @@
+{% load static %}
+
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible"
+        content="IE=edge">
+    <meta name="author"
+        content="DSAThemes">
+    <meta name="description"
+        content="Martex - Software, App, SaaS & Startup Landing Pages Pack">
+    <meta name="keywords"
+        content="Responsive, HTML5, DSAThemes, Landing, Software, Mobile App, SaaS, Startup, Creative, Digital Product">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+    <title>Oxin theme</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href=" {% static 'oxin/assets/css/bootstrap.min.css' %} "
+        rel="stylesheet">
+    <link href=" {% static 'oxin/assets/css/flaticon.css' %} "
+        rel="stylesheet">
+    <link href=" {% static 'oxin/assets/css/menu.css' %} "
+        rel="stylesheet">
+    <link id="effect"
+        href=" {% static 'oxin/assets/css/dropdown-effects/fade-down.css' %} "
+        media="all"
+        rel="stylesheet">
+    <link href=" {% static 'oxin/assets/css/magnific-popup.css' %} "
+        rel="stylesheet">
+    <link href=" {% static 'oxin/assets/css/owl.carousel.min.css' %} "
+        rel="stylesheet">
+    <link href=" {% static 'oxin/assets/css/owl.theme.default.min.css' %} "
+        rel="stylesheet">
+    <link href=" {% static 'oxin/assets/css/lunar.css' %} "
+        rel="stylesheet">
+    <link href=" {% static 'oxin/assets/css/animate.css' %} "
+        rel="stylesheet">
+    <link href=" {% static 'oxin/assets/css/pink-theme.css' %} "
+        rel="stylesheet">
+    <link href=" {% static 'oxin/assets/css/blue-theme.css' %} "
+        rel="alternate stylesheet"
+        title="blue-theme">
+    <link href=" {% static 'oxin/assets/css/crocus-theme.css' %} "
+        rel="alternate stylesheet"
+        title="crocus-theme">
+    <link href=" {% static 'oxin/assets/css/green-theme.css' %} "
+        rel="alternate stylesheet"
+        title="green-theme">
+    <link href=" {% static 'oxin/assets/css/magenta-theme.css' %} "
+        rel="alternate stylesheet"
+        title="magenta-theme">
+    <link href=" {% static 'oxin/assets/css/purple-theme.css' %} "
+        rel="alternate stylesheet"
+        title="purple-theme">
+    <link href=" {% static 'oxin/assets/css/skyblue-theme.css' %} "
+        rel="alternate stylesheet"
+        title="skyblue-theme">
+    <link href=" {% static 'oxin/assets/css/red-theme.css' %} "
+        rel="alternate stylesheet"
+        title="red-theme">
+    <link href=" {% static 'oxin/assets/css/violet-theme.css' %} "
+        rel="alternate stylesheet"
+        title="violet-theme">
+    <link href=" {% static 'oxin/assets/css/responsive.css' %} "
+        rel="stylesheet">
+</head>
+<body>
+
+    {% block content %}
+
+    {% endblock %}
+
+    
+    <script src=" {% static 'oxin/assets/js/jquery-3.7.0.min.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/bootstrap.min.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/modernizr.custom.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/jquery.easing.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/jquery.appear.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/menu.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/owl.carousel.min.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/pricing-toggle.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/jquery.magnific-popup.min.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/request-form.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/jquery.validate.min.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/jquery.ajaxchimp.min.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/popper.min.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/lunar.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/wow.js' %}"></script>
+    <script src=" {% static 'oxin/assets/js/custom.js' %}"></script>
+    <script>
+    $(document).on({"contextmenu": function (e) {console.log("ctx menu button:", e.which);}}) // Stop the context menu e.preventDefault(); }, "mousedown": function(e) { console.log("normal mouse down:", e.which); }, "mouseup": function(e) { console.log("normal mouse up:", e.which); }	});</script>
+    <script>$(function () { $(".switch").click(function () { $("body").toggleClass("theme--dark"); if ($("body").hasClass("theme--dark")) { $(".switch").text("Light Mode"); } else { $(".switch").text("Dark Mode"); } }); });</script>
+    <script>$(document).ready(function () { if ($("body").hasClass("theme--dark")) { $(".switch").text("Light Mode"); } else { $(".switch").text("Dark Mode"); } });</script>
+    <script src=" {% static 'oxin/assets/js/changer.js' %}"></script>
+    <script defer
+        src=" {% static 'oxin/assets/js/styleswitch.js' %}"></script>
+
+</body>
+</html>

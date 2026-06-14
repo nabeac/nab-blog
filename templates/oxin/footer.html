@@ -1,0 +1,92 @@
+{% load static %}
+
+<footer id="footer-3"
+    class="pt-100 footer ft-3-ntr">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-3">
+                <div class="footer-info">
+                    <img class="footer-logo"
+                        src="{% static 'oxin/assets/images/logos/logo-pink.png' %}"
+                        alt="footer-logo"><img class="footer-logo-dark"
+                        src="{% static 'oxin/assets/images/logos/logo-pink-white.png' %}"
+                        alt="footer-logo">
+                </div>
+            </div>
+            <div class="col-sm-4 col-lg-3 col-xl-2">
+                <div class="footer-links fl-1">
+                    <h6 class="s-17 w-700">شرکت</h6>
+                    <ul class="foo-links clearfix">
+                        <li>
+                            <p><a href="{% url 'blog:contact' %}">درباره ما</a></p>
+                        </li>
+                        <li>
+                            <p><a href="{% url 'blog:home' %}">وبلاگ ما</a></p>
+                        </li>
+                        <!-- <li>
+                            <p><a href="testimonials.html">مشتریان</a></p>
+                        </li> -->
+                        <!-- <li>
+                            <p><a href="#">انجمن</a></p>
+                        </li> -->
+                    </ul>
+                </div>
+            </div>
+            <div class="col-sm-4 col-lg-2">
+                <div class="footer-links fl-2">
+                    <h6 class="s-17 w-700">تولید - محصول</h6>
+                    <ul class="foo-links clearfix">
+                        <li>
+                            <p><a href="features.html">ادغام</a></p>
+                        </li>
+                        <li>
+                            <p><a href="download.html">چه خبر</a></p>
+                        </li>
+                        <li>
+                            <p><a href="pricing-1.html">قیمت گذاری</a></p>
+                        </li>
+                        <li>
+                            <p><a href="help-center.html">مرکز کمک</a></p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-sm-4 col-lg-3 col-xl-2">
+                <div class="footer-links fl-3">
+                    <h6 class="s-17 w-700">مجاز</h6>
+                    <ul class="foo-links clearfix">
+                        <li>
+                            <p><a href="terms.html">شرایط استفاده</a></p>
+                        </li>
+                        <li>
+                            <p><a href="privacy.html">سیاست حفظ حریم خصوصی</a></p>
+                        </li>
+                        <li>
+                            <p><a href="cookies.html">خط مشی کوکی</a></p>
+                        </li>
+                        <li>
+                            <p><a href="#">نقشه سایت</a></p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-sm-10 col-md-8 col-lg-4 col-xl-3">
+                <div class="footer-form">
+                    <h6 class="s-17 w-700">بهترین ها را دنبال کنید</h6>
+                    <form class="newsletter-form">
+                        <div class="input-group r-06">
+                            <input type="email"
+                                class="form-control"
+                                placeholder="آدرس ایمیل"
+                                required
+                                id="s-email"><span class="input-group-btn ico-15"><button type="submit"
+                                    class="btn color--theme"><span class="flaticon-right-arrow-1"></span></button></span>
+                        </div>
+                        <label for="s-email"
+                            class="form-notification"></label>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
