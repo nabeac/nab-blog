@@ -5,15 +5,14 @@
             <div class="col-md-10 col-lg-9">
                 <div class="section-title mb-70">
                     <h2 class="s-50 w-700">مقالات و منابع</h2>
-                    <p class="s-21 color--grey">متنی آزمایشی و بیمعنی در صنعت چاپ، صفحه آرایی و</p>
                 </div>
             </div>
         </div>
-        <div class="row">
+        <div class="row justify-content-center">
             {% for blog in blogs %}
-                <div class="col-md-6 col-lg-4">
+                <div class="col-md-6 col-lg-3 p-4">
                     <div id="bp-1-1"
-                        class="blog-post wow fadeInUp">
+                        class="blog-post wow fadeInUp gap-2">
                         <div class="blog-post-img mb-35"><img class="img-fluid r-16"
                                 src="{{ blog.thumbnail.url }}"
                                 alt="blog-post-image"></div>

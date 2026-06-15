@@ -1,94 +1,58 @@
 {
-  "version": "4.0",
-  "description": "لندینگ پیج تخصصی بازاریابی دیجیتال و سئو",
-  
-  "theme_settings": {
-    "available_themes": ["light", "dark", "marketing_blue", "agency_orange", "corporate_gray"],
-    "default_theme": "light",
-    "css_variables": {
-      "light": {
-        "--primary-color": "#2563EB",
-        "--secondary-color": "#7C3AED",
-        "--accent-color": "#F59E0B",
-        "--background-color": "#FFFFFF",
-        "--surface-color": "#F3F4F6",
-        "--text-primary": "#111827",
-        "--text-secondary": "#6B7280",
-        "--border-color": "#E5E7EB",
-        "--success-color": "#10B981",
-        "--card-radius": "16px",
-        "--card-shadow": "0 20px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02)"
-      },
-      "marketing_blue": {
-        "--primary-color": "#1E40AF",
-        "--secondary-color": "#3B82F6",
-        "--accent-color": "#F97316",
-        "--background-color": "#EFF6FF",
-        "--surface-color": "#FFFFFF",
-        "--text-primary": "#1E3A8A",
-        "--text-secondary": "#475569",
-        "--border-color": "#BFDBFE",
-        "--success-color": "#059669",
-        "--card-radius": "12px",
-        "--card-shadow": "0 4px 6px -1px rgba(0,0,0,0.1)"
-      }
-    }
-  },
-
+  "version": "2.0.0",
+  "description": "سایت شرکتی",
   "blocks": [
     {
       "id": "block_1",
       "type": "hero",
-      "order": 1,
       "is_active": true,
       "template": "oxin/includes/hero.html",
       "data": {
-        "title": "محتوا کلید ایجاد مخاطب است",
-        "subtitle": "متنى آزمایشى و بی‌معنى در صنعت چاپ",
+        "title": "راهکارهای دیجیتال برای کسب‌وکارها",
+        "subtitle": " طراحی سایت، توسعه نرم‌افزار و مشاوره فناوری ",
         "buttons": [
-          {"text": "شروع کنید", "link": "blog:contact", "type": "pink"}
-        ],
-        "background": {
-          "type": "gradient",
-          "value": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
-        }
+          {
+            "text": "شروع همکاری",
+            "link": "blog:contact",
+            "type": "pink"
+          }
+        ]
       }
     },
     {
       "id": "block_2",
       "type": "services",
-      "order": 2,
+      "order": 1,
       "is_active": true,
       "template": "oxin/includes/services.html",
       "data": {
-        "title": "یک استراتژی بازاریابی مشتری محور بسازید",
-        "subtitle": "متنی آزمایشی و بیمعنی در صنعت چاپ، صفحه آرایی",
+        "title": "توانمندسازی کسب و کار با تخصص",
         "columns": 4,
         "items": [
           {
             "id": "service_1",
-            "icon": "fa-chart-line",
+            "icon": "flaticon-graphics",
             "title": "بازاریابی دیجیتال",
-            "description": "عزاداری باید توسط امواج و هر دریاجه منتشر شود",
+            "description": "استفاده از کانال‌های آنلاین مانند موتورهای جستجو، شبکه‌های اجتماعی، ایمیل و وبسایت برای دستیابی، تعامل و تبدیل مخاطبان به مشتری.",
             "link": "/services/digital-marketing"
           },
           {
             "id": "service_2",
-            "icon": "fa-user-check",
+            "icon": "flaticon-diagram",
             "title": "تحقیقات بازار",
-            "description": "عزاداری باید توسط امواج و هر دریاچه منتشر شود"
+            "description": "فرآیند جمع‌آوری، تحلیل و تفسیر داده‌های مربوط به بازار، رقبا، نیازها و رفتار مشتریان برای اتخاذ تصمیمات استراتژیک."
           },
           {
             "id": "service_3",
-            "icon": "fa-user-check",
+            "icon": "flaticon-usb",
             "title": "تجربه کاربر",
-            "description": "عزاداری باید توسط امواج و هر دریاجه منتشر شود"
+            "description": "مجموعه احساسات و ادراکات فرد هنگام تعامل با یک محصول، سامانه یا خدمات دیجیتال که بر سهولت استفاده، لذت‌بخشی و کاربردپذیری تمرکز دارد."
           },
           {
             "id": "service_4",
-            "icon": "fa-user-check",
+            "icon": "flaticon-visionary",
             "title": "خدمات سئو",
-            "description": "عزاداری باید توسط امواج و هر دریاجه منتشر شود"
+            "description": "بهینه‌سازی وبسایت برای موتورهای جستجو به منظور بهبود رتبه در نتایج ارگانیک، افزایش ترافیک هدفمند و دیده شدن آنلاین بر اساس اصول فنی و محتوایی."
           }
         ]
       }
@@ -96,10 +60,11 @@
     {
       "id": "block_3",
       "type": "brand",
-      "order": 3,
+      "order": 2,
       "is_active": true,
       "template": "oxin/includes/brands.html",
       "data": {
+        "title": "Oxin",
         "items": [
           {
             "id": "brand_1",
@@ -120,6 +85,10 @@
           {
             "id": "brand_5",
             "image": "/oxin/assets/images/brands/brand-5.png"
+          },
+          {
+            "id": "brand_6",
+            "image": "/oxin/assets/images/brands/brand-6.png"
           }
         ]
       }
@@ -127,47 +96,48 @@
     {
       "id": "block_4",
       "type": "faq",
-      "order": 4,
+      "order": 3,
       "is_active": true,
       "template": "oxin/includes/faq.html",
       "data": {
         "title": "سوال ها و جواب ها",
-        "subtitle": "متنی آزمایشی و بیمعنی در صنعت چاپ، صفحه آرایی",
-        "items": [
+        "first_items": [
           {
             "id": 1,
-            "question": "شروع کار با Martex",
-            "answer": "می گویند متن در صنعت چاپ و صفحه آرایی...",
+            "question": "چگونه با کسب و کار شرکتی شروع کنم؟",
+            "answer": "برای شروع همکاری کافی است از طریق فرم تماس با ما درخواست خود را ثبت کنید تا کارشناسان ما در اولین فرصت با شما جلسه نیازسنجی برگزار کنند.",
             "order": 1
           },
           {
             "id": 2,
-            "question": "چگونه یک طرح را انتخاب کنم؟",
-            "answer": "متنى آزمایشى و بى معنى در صنعت چاپ...",
+            "question": "چگونه موفقیت یک پروژه را تضمین می کنید؟",
+            "answer": "موفقیت پروژه با استفاده از متدولوژی شفاف، تعیین KPIهای دقیق، ارائه گزارش‌های دوره‌ای و بهره‌گیری از تیم متخصص سئو و تجربه کاربر تضمین می‌شود.",
             "order": 2
           },
           {
             "id": 3,
-            "question": "چگونه یک طرح را انتخاب کنم؟",
-            "answer": "متنى آزمایشى و بى معنى در صنعت چاپ...",
+            "question": "چقدر طول می کشد تا پروژه من کامل شود؟",
+            "answer": "مدت زمان پروژه به نوع و پیچیدگی آن بستگی دارد، اما معمولاً پروژه‌های بازاریابی دیجیتال بین ۳ تا ۱۲ ماه با ارائه تحویل‌های ماهانه برنامه‌ریزی می‌شوند.",
             "order": 3
-          },
+          }
+        ],
+        "second_items": [
           {
             "id": 4,
             "question": "چگونه یک طرح را انتخاب کنم؟",
-            "answer": "متنى آزمایشى و بى معنى در صنعت چاپ...",
+            "answer": "برای انتخاب طرح مناسب، ابتدا نیاز، بودجه و مقیاس پروژه خود را مشخص کنید، سپس گزینه‌ای را انتخاب کنید که بیشترین تطابق را با اهداف کوتاه‌مدت و بلندمدت شما داشته باشد.",
             "order": 4
           },
           {
             "id": 5,
-            "question": "چگونه یک طرح را انتخاب کنم؟",
-            "answer": "متنى آزمایشى و بى معنى در صنعت چاپ...",
+            "question": "چه خدماتی را به مشتریان ارائه می دهد؟",
+            "answer": "خدمات جامع بازاریابی دیجیتال، تحقیقات بازار پیشرفته، طراحی مبتنی بر تجربه کاربر (UX) و خدمات حرفه‌ای سئو را به کسب‌وکارها ارائه می‌دهد.",
             "order": 5
           },
           {
             "id": 6,
-            "question": "چگونه یک طرح را انتخاب کنم؟",
-            "answer": "متنى آزمایشى و بى معنى در صنعت چاپ...",
+            "question": "آیا پیشرفت پروژه خود را پیگیری کنم؟",
+            "answer": "بله، شما از طریق داشبورد اختصاصی مشتری و گزارش‌های هفتگی می‌توانید به صورت لحظه‌ای پیشرفت پروژه، آنالیزها و اقدامات انجام شده را مشاهده کنید.",
             "order": 6
           }
         ],
@@ -175,14 +145,5 @@
         "allow_multiple_open": false
       }
     }
-    ],
-
-  "global_settings": {
-    "site_name": "Martex Marketing",
-    "site_tagline": "استراتژی بازاریابی مشتری‌محور",
-    "default_theme": "light",
-    "allow_user_theme_change": true,
-    "enable_animations": true,
-    "enable_lazy_load": true
-  }
+  ]
 }
