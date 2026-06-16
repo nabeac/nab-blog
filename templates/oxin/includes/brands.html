@@ -16,9 +16,9 @@
                     {% for item in data.items %}
                         <div class="brand-logo">
                             <a href="#"><img class="img-fluid light-theme-img"
-                                    src="{% static item.image %}"
+                                    src="{{ item.image }}"
                                     alt="{{ item.id }}"></a><a href="#"><img class="img-fluid dark-theme-img"
-                                    src="{% static item.image %}"
+                                    src="{{ item.image }}"
                                     alt="brand-logo"></a>
                         </div>
                     {% endfor %}

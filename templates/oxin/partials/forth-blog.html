@@ -19,7 +19,7 @@
                         <div class="blog-post-txt">
                             <span class="post-tag color--theme">{% for cat in blog.category.all %}{{ cat }} {% if not forloop.last %} ,{% endif %} {% endfor %}</span>
                             <h6 class="s-20 w-700"><a href="single-post.html">{{ blog.title }}</a></h6>
-                            <p>{{ blog.description|safe }}</p>
+                            <p>{{ blog.description|safe|truncatewords_html:20 }}</p>
                             <div class="blog-post-meta mt-20">
                                 <ul class="post-meta-list ico-10">
                                     <li>

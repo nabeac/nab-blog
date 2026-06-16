@@ -1,6 +1,6 @@
 {% load static %}
 
-<section id="hero-1"
+<section id="hero-1" style="background-image: url({{data.background}});"
     class="bg--scroll hero-section">
     <div class="container">
         <div class="row d-flex align-items-center">
@@ -15,7 +15,7 @@
             </div>
             <div class="col-md-6">
                 <div class="hero-1-img wow fadeInLeft"><img class="img-fluid"
-                        src="{% static 'oxin/assets/images/heros/hero-1-img.png' %}"
+                        src="{{data.image}}"
                         alt="hero-image"></div>
             </div>
         </div>
